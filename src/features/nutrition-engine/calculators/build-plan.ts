@@ -19,6 +19,7 @@ function publicSlug(input: PlannerInput): string {
 }
 
 export function buildNutritionPlan(input: PlannerInput): NutritionPlan {
+  console.log('[fuel] CALCULATION INPUT sport=' + input.sport + ' duration=' + input.durationMinutes + ' distance=' + input.distanceKm + ' elevation=' + input.elevationGainM + ' temperature=' + input.temperatureC + ' intensity=' + input.intensity + ' goal=' + input.goal);
   const issues = validatePlannerInput(input);
   if (issues.length > 0) {
     throw new Error(issues.map((issue) => issue.message).join(" "));
