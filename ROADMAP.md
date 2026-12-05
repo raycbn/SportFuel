@@ -11,6 +11,7 @@ Planner rápido, ciclismo/running/trail, CHO, hidratación, timeline, lista, cos
 - Landings SEO extra (senderismo, triatlón, fútbol, qué llevar 3 h).
 - Hosting público en Netlify. Auto-deploy GitHub → Netlify **activo** (app de GitHub + rama `main`).
 - Search Console: meta opcional `VITE_GSC_VERIFICATION`; la propiedad la crea el dueño.
+- Revisión de seguridad del hosting (14-10-2026): publicada en `main` mediante los commits `43b1c18` y `265071e` de `raycbn/SportFuel`. `netlify.toml` declara nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy y CSP Report-Only; HSTS ya lo sirve el edge de Netlify. También se fija `VITE_SITE_URL=https://fuel.pedalmap.es` en `netlify.toml` para prevalecer sobre valores obsoletos del panel. GitHub Actions #11/#12 terminaron `success`; HTML y JS públicos responden 200 y entregan todos los headers comprobados. El bundle tiene canonical de Fuel y no el host temporal. Smoke Playwright: 0 mensajes CSP y 0 errores de página. CSP sigue Report-Only hasta probar flujos autenticados/proveedores.
 
 ## Fase 3
 Afiliación real (ofertas `enabled` con URLs verificadas) + catálogo de precios editado.

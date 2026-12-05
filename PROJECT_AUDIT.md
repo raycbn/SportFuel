@@ -102,3 +102,11 @@ Diferenciación prevista: español, modo rápido, comida real vs productos, “q
 5. SEO, legal, cuentas locales, documentación.
 
 No se crearán decenas de páginas vacías antes de que el calculador funcione.
+
+## 9. Revisión puntual del hosting — 2026-10-14
+
+Se detectó que `netlify.toml` no tenía cabeceras de seguridad, aunque el dominio público ya servía HSTS desde el edge de Netlify. Se publicaron en el repo `raycbn/SportFuel` dos commits de configuración, `43b1c18` y `265071e`: headers `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy` y `Content-Security-Policy-Report-Only`; HSTS sigue provisto por Netlify. Además, `VITE_SITE_URL=https://fuel.pedalmap.es` se fijó en `netlify.toml` para prevalecer sobre el valor obsoleto de la UI de Netlify, que había permanecido en el JS público. CSP no usa `unsafe-eval` y permanece Report-Only.
+
+Validación de la base remota limpia antes de publicar: TOML parseable y aserciones de seguridad correctas; `npm test` 121/121, build y TypeScript/lint correctos; el bundle de prueba contenía el canonical productivo y no el host temporal. La build emitió advertencia de tamaño de bundle, sin fallo de compilación. En el árbol local de trabajo migrado, separado de los commits de seguridad, `npm test` pasó 133/133.
+
+Verificación productiva posterior: GitHub Actions runs #11/#12 completados con éxito; `fuel.pedalmap.es` y su JS responden HTTP 200 con los seis headers esperados (HSTS, nosniff, XFO, Referrer-Policy, Permissions-Policy, CSP Report-Only). El JS actual contiene `https://fuel.pedalmap.es` y no contiene el hostname temporal. Playwright en la home pública: título esperado, cero mensajes CSP y cero errores de página. No se ha probado un recorrido autenticado completo de Google/Firebase; la CSP seguirá en Report-Only hasta revisar más flujos/proveedores antes de considerar enforcement.
