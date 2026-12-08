@@ -1,7 +1,7 @@
 import "./fuel-embed.css";
 
 import { HelmetProvider } from "react-helmet-async";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import type { ReactNode } from "react";
 import {
   FuelAuthProvider,
@@ -21,7 +21,6 @@ import { SportsIndexPage, SportDetailPage } from "./pages/SportsPage";
 import { BlogPage } from "./pages/BlogPage";
 import { ArticlePage } from "./pages/ArticlePage";
 import { PlansPage } from "./pages/PlansPage";
-import { PremiumPage } from "./pages/PremiumPage";
 import { ForgotPasswordPage, LoginPage, RegisterPage } from "./pages/AuthPages";
 import { SeoLandingPage, SEO_LANDINGS } from "./pages/SeoLandingPage";
 import { SharePage } from "./pages/SharePage";
@@ -72,7 +71,9 @@ export function FuelApp({ webHandoff = false, base = "", auth, routeContext }: F
                 <Route path="login" element={<LoginPage />} />
                 <Route path="register" element={<RegisterPage />} />
                 <Route path="forgot-password" element={<ForgotPasswordPage />} />
-                <Route path="premium" element={<RequireFuelAuth><PremiumPage /></RequireFuelAuth>} />
+                {/* Embebido en PedalMap: la suscripción es compartida y la página de Premium del
+                    anfitrión decide qué se puede contratar (en la app de Android, nada: Google Play Billing). */}
+                <Route path="premium" element={<Navigate to="/premium" replace />} />
                 <Route path="admin" element={<RequireFuelAuth><AdminPage /></RequireFuelAuth>} />
                 <Route path="plan/:slug" element={<SharePage />} />
                 <Route path="legal/privacidad" element={<PrivacyPage />} />
