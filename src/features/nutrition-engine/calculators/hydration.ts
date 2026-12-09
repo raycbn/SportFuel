@@ -1,6 +1,7 @@
 import type { HydrationTarget, Intensity, PlannerInput } from "../models/types";
 import { OUTPUT_CAPS } from "../rules/limits";
 import { clamp, roundTo } from "./validate";
+import { ft } from "@/i18n";
 
 const META = {
   ruleId: "hydration-range-not-exact-dose",
@@ -8,18 +9,18 @@ const META = {
   reviewedAt: "2026-08-15",
   evidenceSources: ["sawka-2007-acsm-fluid", "thomas-2016-acsm", "jeukendrup-2011"],
   limitations: [
-    "La tasa de sudoración individual puede variar más de 2–3 veces entre personas y sesiones.",
-    "El peso es un predictor débil; no se usa una fórmula ml/kg rígida como prescripción.",
-    "Beber por encima de la pérdida de sudor aumenta el riesgo de hiponatremia.",
+    ft("eng.8643970"),
+    ft("eng.6945af9"),
+    ft("eng.6fdfcfb"),
   ],
 };
 
 function temperatureBand(tempC: number): { min: number; typical: number; max: number; label: string } {
-  if (tempC < 10) return { min: 300, typical: 400, max: 600, label: "fresca" };
-  if (tempC < 18) return { min: 350, typical: 500, max: 700, label: "suave" };
-  if (tempC < 25) return { min: 400, typical: 600, max: 850, label: "templada" };
-  if (tempC < 30) return { min: 500, typical: 750, max: 1000, label: "cálida" };
-  return { min: 600, typical: 900, max: 1200, label: "calurosa" };
+  if (tempC < 10) return { min: 300, typical: 400, max: 600, label: ft("eng.temp.cool") };
+  if (tempC < 18) return { min: 350, typical: 500, max: 700, label: ft("eng.temp.mild") };
+  if (tempC < 25) return { min: 400, typical: 600, max: 850, label: ft("eng.temp.temperate") };
+  if (tempC < 30) return { min: 500, typical: 750, max: 1000, label: ft("eng.temp.warm") };
+  return { min: 600, typical: 900, max: 1200, label: ft("eng.temp.hot") };
 }
 
 function intensityFactor(intensity: Intensity): number {
@@ -31,8 +32,8 @@ function intensityFactor(intensity: Intensity): number {
 export function calculateHydration(input: PlannerInput): HydrationTarget {
   const hours = input.durationMinutes / 60;
   const warnings: string[] = [
-    "No interpretes el resultado como “necesitas exactamente X ml”. Es un rango de partida.",
-    "El objetivo práctico de ACSM es evitar una pérdida de masa corporal >2 % y también evitar beber en exceso.",
+    ft("eng.def02b9"),
+    ft("eng.35eda3d"),
   ];
 
   if (input.sweatRateLPerHour) {
@@ -41,7 +42,7 @@ export function calculateHydration(input: PlannerInput): HydrationTarget {
     const max = roundTo(clamp(sweatMl * 1.0, OUTPUT_CAPS.hydrationMlPerHour.min, OUTPUT_CAPS.hydrationMlPerHour.max), 50);
     const typical = roundTo(clamp(sweatMl * 0.8, min, max), 50);
     if (sweatMl > 1500) {
-      warnings.push("Tasas >1,5 L/h son altas: prioriza tolerancia digestiva y no fuerces reposición completa si no la toleras.");
+      warnings.push(ft("eng.3b47076"));
     }
     return {
       mlPerHourMin: min,
@@ -51,11 +52,11 @@ export function calculateHydration(input: PlannerInput): HydrationTarget {
       totalMlMax: roundTo(max * hours, 50),
       usedMeasuredSweatRate: true,
       assumptions: [
-        "Se usó la tasa de sudoración indicada, no una media poblacional.",
-        "Se propone reponer aproximadamente 60–100 % de esa tasa, no más que la pérdida estimada.",
+        ft("eng.5f91e63"),
+        ft("eng.0a00bb2"),
       ],
       warnings,
-      why: "Cuando hay una estimación de sudoración, ACSM recomienda individualizar la bebida a partir de esa medida, no de una cifra universal.",
+      why: ft("eng.4f6f290"),
       meta: META,
     };
   }
@@ -80,10 +81,10 @@ export function calculateHydration(input: PlannerInput): HydrationTarget {
   typical = roundTo(clamp(typical, min, max), 50);
 
   if (input.temperatureC >= 30) {
-    warnings.push("Con calor, la sudoración sube de forma muy individual. Usa la calculadora de tasa de sudoración para afinar.");
+    warnings.push(ft("eng.0703ef2"));
   }
   if (input.durationMinutes > 180 && input.temperatureC < 12) {
-    warnings.push("En frío prolongado, beber “por si acaso” por encima de la sed puede ser contraproducente.");
+    warnings.push(ft("eng.e47e0c5"));
   }
 
   return {
@@ -94,12 +95,12 @@ export function calculateHydration(input: PlannerInput): HydrationTarget {
     totalMlMax: roundTo(max * hours, 50),
     usedMeasuredSweatRate: false,
     assumptions: [
-      `Temperatura ${input.temperatureC} °C clasificada como ${band.label}.`,
-      "Sin tasa de sudoración medida: el rango parte de tasas de bebida/sudor habituales en literatura (aprox. 0,3–1,2 L/h en muchos contextos recreativos), no de una prescripción clínica.",
-      "El ajuste por peso es menor y heurístico: la masa no determina el sudor de forma fiable.",
+      ft("eng.temp.class", { t: input.temperatureC, band: band.label }),
+      ft("eng.8c4ce45"),
+      ft("eng.812b46f"),
     ],
     warnings,
-    why: "ACSM 2007 enfatiza programas individualizados porque el sudor varía mucho. Este motor ofrece un rango de partida y pide no tratarlo como dosis exacta.",
+    why: ft("eng.04da3c9"),
     meta: META,
   };
 }

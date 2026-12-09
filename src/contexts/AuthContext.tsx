@@ -9,6 +9,7 @@ import {
   signOutFuel,
 } from "@/lib/firebase";
 import { fetchEntitlements, type FuelPlan } from "@/lib/entitlements";
+import { ft } from "@/i18n";
 
 export type AuthProvider = "local" | "pedalmap";
 
@@ -40,7 +41,7 @@ export const FuelAuthContext = createContext<(FuelAuthState & FuelAuthActions) |
 
 const rejectLocalAuthentication = async (): Promise<{ ok: false; message: string }> => ({
   ok: false,
-  message: "Fuel requiere una cuenta compartida de PedalMap. Inicia sesión con email o Google.",
+  message: ft("ui.dd2f78e"),
 });
 
 export function useFuelAuth() {
@@ -158,7 +159,7 @@ export function FuelAuthProvider({ children }: { children: ReactNode }) {
   }, [userUid, firebaseReady]);
 
   async function handoffLogin(customToken: string) {
-    if (!firebaseReady) throw new Error("Firebase no está configurado.");
+    if (!firebaseReady) throw new Error(ft("ui.65bad9c"));
     await signInWithFuelHandoff(customToken);
   }
 

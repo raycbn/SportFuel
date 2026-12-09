@@ -1,4 +1,5 @@
 import type { FuelPreference, SportId } from "@/features/nutrition-engine";
+import { ft } from "@/i18n";
 
 const USERS_KEY = "sportfuel.users.v1";
 const SESSION_KEY = "sportfuel.session.v1";
@@ -50,14 +51,14 @@ export function getCurrentUser(): UserProfile | null {
 export async function registerLocal(email: string, password: string): Promise<{ ok: true } | { ok: false; message: string }> {
   const normalized = email.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
-    return { ok: false, message: "Introduce un email válido." };
+    return { ok: false, message: ft("ui.40f452a") };
   }
   if (password.length < 8) {
-    return { ok: false, message: "La contraseña debe tener al menos 8 caracteres." };
+    return { ok: false, message: ft("ui.0af4040") };
   }
   const users = readUsers();
   if (users.some((user) => user.email === normalized)) {
-    return { ok: false, message: "Ya existe una cuenta con ese email en este dispositivo." };
+    return { ok: false, message: ft("ui.14acf64") };
   }
   users.push({
     email: normalized,
@@ -73,7 +74,7 @@ export async function loginLocal(email: string, password: string): Promise<{ ok:
   const normalized = email.trim().toLowerCase();
   const user = readUsers().find((item) => item.email === normalized);
   if (!user || user.passwordHash !== (await hashPassword(password))) {
-    return { ok: false, message: "Email o contraseña no coinciden." };
+    return { ok: false, message: ft("ui.69287fd") };
   }
   localStorage.setItem(SESSION_KEY, normalized);
   return { ok: true };
@@ -104,7 +105,7 @@ export async function handoffLogin(params: {
 }): Promise<{ ok: true } | { ok: false; message: string }> {
   const normalized = params.email.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
-    return { ok: false, message: "Email inválido." };
+    return { ok: false, message: ft("ui.b068c1c") };
   }
   const users = readUsers();
   const existing = users.find((user) => user.email === normalized);

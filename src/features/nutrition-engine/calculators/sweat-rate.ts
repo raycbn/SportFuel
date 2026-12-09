@@ -1,26 +1,27 @@
 import type { SweatRateInput, SweatRateResult, ValidationIssue } from "../models/types";
 import { INPUT_LIMITS } from "../rules/limits";
+import { ft } from "@/i18n";
 
 export function validateSweatRateInput(input: Partial<SweatRateInput>): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const fields: Array<[keyof SweatRateInput, number | undefined, number, number, string]> = [
-    ["weightBeforeKg", input.weightBeforeKg, INPUT_LIMITS.weightBeforeKg.min, INPUT_LIMITS.weightBeforeKg.max, "peso antes"],
-    ["weightAfterKg", input.weightAfterKg, INPUT_LIMITS.weightAfterKg.min, INPUT_LIMITS.weightAfterKg.max, "peso después"],
-    ["fluidIngestedMl", input.fluidIngestedMl, INPUT_LIMITS.fluidIngestedMl.min, INPUT_LIMITS.fluidIngestedMl.max, "líquido ingerido (ml)"],
+    ["weightBeforeKg", input.weightBeforeKg, INPUT_LIMITS.weightBeforeKg.min, INPUT_LIMITS.weightBeforeKg.max, ft("eng.23d083a")],
+    ["weightAfterKg", input.weightAfterKg, INPUT_LIMITS.weightAfterKg.min, INPUT_LIMITS.weightAfterKg.max, ft("eng.e0427d6")],
+    ["fluidIngestedMl", input.fluidIngestedMl, INPUT_LIMITS.fluidIngestedMl.min, INPUT_LIMITS.fluidIngestedMl.max, ft("eng.6bbdbcc")],
     ["durationMinutes", input.durationMinutes, INPUT_LIMITS.durationMinutes.min, INPUT_LIMITS.durationMinutes.max, "duración"],
   ];
   for (const [field, value, min, max, label] of fields) {
     if (value === undefined || Number.isNaN(value)) {
-      issues.push({ field, code: "required", message: `Indica ${label}.` });
+      issues.push({ field, code: "required", message: ft("eng.v.required", { label }) });
     } else if (value < min || value > max) {
-      issues.push({ field, code: "range", message: `${label} debe estar entre ${min} y ${max}.` });
+      issues.push({ field, code: "range", message: ft("eng.v.range", { label, min, max }) });
     }
   }
   if (
     input.urineDuringMl !== undefined &&
     (input.urineDuringMl < INPUT_LIMITS.urineDuringMl.min || input.urineDuringMl > INPUT_LIMITS.urineDuringMl.max)
   ) {
-    issues.push({ field: "urineDuringMl", code: "range", message: "Orina durante la actividad: 0–2000 ml." });
+    issues.push({ field: "urineDuringMl", code: "range", message: ft("eng.d05c985") });
   }
   return issues;
 }
@@ -34,27 +35,27 @@ export function calculateSweatRate(input: SweatRateInput): SweatRateResult {
   const warnings: string[] = [];
 
   if (sweatLossL < 0) {
-    warnings.push("El resultado es negativo: revisa pesos, líquido ingerido y orina. No uses este valor para beber más.");
+    warnings.push(ft("eng.ec249aa"));
   }
   if (sweatRateLPerHour > 2.5) {
-    warnings.push("Una tasa >2,5 L/h es inusualmente alta. Repite la medida en condiciones similares antes de usarla.");
+    warnings.push(ft("eng.e9506d2"));
   }
   if (Math.abs(input.weightBeforeKg - input.weightAfterKg) > 5) {
-    warnings.push("Un cambio de peso >5 kg en una sesión es extremo o un error de báscula.");
+    warnings.push(ft("eng.772e658"));
   }
 
   return {
     sweatLossL: Math.round(sweatLossL * 100) / 100,
     sweatRateLPerHour: Math.round(sweatRateLPerHour * 100) / 100,
-    formula: "Pérdida de sudor (L) = (peso antes − peso después) + líquido ingerido (L) − orina (L). Tasa (L/h) = pérdida / horas.",
+    formula: ft("eng.35874e7"),
     limitations: [
-      "No es una medición clínica.",
-      "No cuenta agua respiratoria ni el cambio de masa por oxidación de sustratos.",
-      "Ropa mojada, báscula distinta o comida durante el test distorsionan el resultado.",
-      "La tasa cambia con temperatura, intensidad, aclimatación y momento del día.",
+      ft("eng.c588635"),
+      ft("eng.085659c"),
+      ft("eng.894dae6"),
+      ft("eng.a067484"),
     ],
     warnings,
     clinicalDisclaimer:
-      "Esta estimación es educativa. No diagnostica deshidratación ni sustituye evaluación profesional.",
+      ft("eng.8b6da18"),
   };
 }

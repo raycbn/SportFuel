@@ -3,65 +3,67 @@ import { FuelLink as Link } from "@/components/FuelLink";
 import { Seo, breadcrumbLd } from "@/components/Seo";
 import type { SportId } from "@/features/nutrition-engine";
 import { SPORT_LABELS } from "@/lib/labels";
+import { ft, useFt } from "@/i18n";
 
-const pages: Record<string, { sport: SportId; intro: string; extra: string; points: string[] }> = {
+const getPages = (): Record<string, { sport: SportId; intro: string; extra: string; points: string[] }> => ({
   cycling: {
     sport: "cycling",
-    intro: "El ciclismo permite comer con más facilidad que la carrera. El motor usa los rangos de duración de ACSM/IOC y no obliga a geles.",
-    extra: "En salidas de 3 h, espera un rango de transición, no 90 g/h automáticos.",
-    points: ["Comer en bici es más fácil que corriendo.", "Puedes cubrir el rango con comida real o productos.", "El calor y tu tasa de sudor pesan más que una cifra de internet."],
+    intro: ft("ui.d00db2b"),
+    extra: ft("ui.f93f46d"),
+    points: [ft("ui.39a2fe6"), ft("ui.f435754"), ft("ui.5cabd47")],
   },
   running: {
     sport: "running",
-    intro: "En running la tolerancia digestiva suele limitar más que la fisiología. El plan se sitúa en la parte práctica del rango.",
-    extra: "Para 10K cortos, la comida previa importa más que el protocolo durante.",
-    points: ["El estómago se sacude: prioriza alimentos ya probados.", "Un 10K y un maratón no reciben el mismo rango.", "Beber según sed y temperatura, no por eslogan."],
+    intro: ft("ui.d003b7a"),
+    extra: ft("ui.69c1271"),
+    points: [ft("ui.76696c3"), ft("ui.618f1cc"), ft("ui.e6477b1")],
   },
   trail: {
     sport: "trail",
-    intro: "El trail alarga el día y mezcla comida real con productos. El desnivel se registra como contexto, no como fórmula inventada.",
-    extra: "Entrena el intestino antes de perseguir el techo de 90 g/h.",
-    points: ["Jornadas largas: cadencia más holgada.", "El desnivel no suma gramos mágicos.", "Avituallamientos irregulares: lleva un plan flexible."],
+    intro: ft("ui.2c0cb2f"),
+    extra: ft("ui.43e8bc9"),
+    points: [ft("ui.50dc7ce"), ft("ui.a8327c2"), ft("ui.45736d3")],
   },
   hiking: {
     sport: "hiking",
-    intro: "El senderismo suele ser de menor intensidad absoluta: más comida real, cadencia más holgada y menos lógica de gel de competición.",
-    extra: "El motor baja el punto del rango de carbohidratos (Jeukendrup: intensidad absoluta baja) y no inventa gramos extra por cada metro de desnivel.",
+    intro: ft("ui.b0f835b"),
+    extra: ft("ui.d099fb2"),
     points: [
-      "Bocadillo, fruta y frutos secos suelen encajar mejor que un gel cada 20 min.",
-      "El desnivel se anota como contexto; no hay un extra de g/h por metro.",
-      "Hidratación según calor y, si la tienes, tu tasa de sudoración.",
+      ft("ui.948e231"),
+      ft("ui.0ba8e89"),
+      ft("ui.af72f8f"),
     ],
   },
   triathlon: {
     sport: "triathlon",
-    intro: "El triatlón mezcla un segmento donde casi no se come (natación) con uno fácil (bici) y uno sensible de estómago (carrera).",
-    extra: "Usamos el marco de resistencia de Jeukendrup/ACSM sobre el tiempo total. No fingimos un split T1/T2: la ingesta práctica va sobre todo en bici.",
+    intro: ft("ui.a62568f"),
+    extra: ft("ui.69b6cd4"),
     points: [
-      "Llega a la natación ya alimentado; en el agua casi no se come.",
-      "La bici es la ventana práctica de bidones y raciones.",
-      "En carrera a pie baja la tolerancia: no copies el techo de la bici.",
+      ft("ui.b23906b"),
+      ft("ui.183bc7c"),
+      ft("ui.ca39e9d"),
     ],
   },
   football: {
     sport: "football",
-    intro: "El fútbol es intermitente: sprints, pausas y un descanso. No se trata como una marcha de varias horas.",
-    extra: "La comida previa cubre gran parte de un partido de ~90 min. Durante, hidratación al borde y en el descanso; no un protocolo de ultra-resistencia.",
+    intro: ft("ui.62d6c32"),
+    extra: ft("ui.2d19a4c"),
     points: [
-      "Come 2–3 h antes con alimentos que ya toleras.",
-      "Agua (y sodio si hace calor) en el descanso, no un gel de ultra.",
-      "Las bandas de resistencia continua se aplican con cautela al tiempo de alta demanda.",
+      ft("ui.1ad6a0c"),
+      ft("ui.9c60317"),
+      ft("ui.c4e93c3"),
     ],
   },
-};
+});
 
 export function SportsIndexPage() {
+  useFt();
   return (
     <div className="sf-container py-12">
-      <Seo title="Deportes — PedalMap Fuel" description="Planes de nutrición para ciclismo, running, trail, senderismo, triatlón y fútbol." path="/sports" />
-      <h1 className="font-display text-4xl">Deportes</h1>
+      <Seo title={ft("ui.e77dae3")} description={ft("ui.4a99dc8")} path="/sports" />
+      <h1 className="font-display text-4xl">{ft("ui.a6706ea")}</h1>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {Object.entries(pages).map(([slug, page]) => (
+        {Object.entries(getPages()).map(([slug, page]) => (
           <Link key={slug} to={`/sports/${slug}`} className="sf-card p-5">
             <h2 className="font-display text-2xl">{SPORT_LABELS[page.sport]}</h2>
             <p className="mt-2 text-sm text-ink-700">{page.intro}</p>
@@ -73,15 +75,16 @@ export function SportsIndexPage() {
 }
 
 export function SportDetailPage() {
+  useFt();
   const { slug } = useParams();
-  const page = slug ? pages[slug] : undefined;
+  const page = slug ? getPages()[slug] : undefined;
   if (!page) {
     return (
       <div className="sf-container py-16">
-        <h1 className="font-display text-3xl">Deporte en arquitectura</h1>
-        <p className="mt-3">Natación, MTB, gravel, tenis, pádel, CrossFit y esquí están previstos. Aún no tienen motor propio.</p>
+        <h1 className="font-display text-3xl">{ft("ui.3843277")}</h1>
+        <p className="mt-3">{ft("ui.328e7f0")}</p>
         <Link to="/sports" className="mt-4 inline-block text-fuel-700">
-          Volver
+          {ft("ui.84a715a")}
         </Link>
       </div>
     );
@@ -89,10 +92,10 @@ export function SportDetailPage() {
   return (
     <div className="sf-container max-w-3xl py-12">
       <Seo
-        title={`Nutrición ${SPORT_LABELS[page.sport]} — PedalMap Fuel`}
+        title={ft("ui.sport.metaTitle", { sport: SPORT_LABELS[page.sport] })}
         description={page.intro}
         path={`/sports/${slug}`}
-        jsonLd={[breadcrumbLd([{ name: "Inicio", path: "/" }, { name: "Deportes", path: "/sports" }, { name: SPORT_LABELS[page.sport], path: `/sports/${slug}` }])]}
+        jsonLd={[breadcrumbLd([{ name: ft("ui.4f70d8c"), path: "/" }, { name: ft("ui.a6706ea"), path: "/sports" }, { name: SPORT_LABELS[page.sport], path: `/sports/${slug}` }])]}
       />
       <h1 className="font-display text-4xl">{SPORT_LABELS[page.sport]}</h1>
       <p className="mt-4 text-lg text-ink-700">{page.intro}</p>
@@ -103,7 +106,7 @@ export function SportDetailPage() {
         ))}
       </ul>
       <Link to={`/planner?sport=${page.sport}`} className="sf-btn mt-8 inline-flex bg-fuel-600 text-white">
-        Crear plan de {SPORT_LABELS[page.sport].toLowerCase()}
+        {ft("ui.sport.createFor", { sport: SPORT_LABELS[page.sport].toLowerCase() })}
       </Link>
     </div>
   );

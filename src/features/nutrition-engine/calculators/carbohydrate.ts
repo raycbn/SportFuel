@@ -1,6 +1,7 @@
 import type { ActivityGoal, CarbohydrateTarget, Intensity, PlannerInput, SportId } from "../models/types";
 import { OUTPUT_CAPS } from "../rules/limits";
 import { clamp, roundTo } from "./validate";
+import { ft } from "@/i18n";
 
 const META = {
   ruleId: "cho-endurance-duration-intensity",
@@ -15,9 +16,9 @@ const META = {
     "podlogar-2022",
   ],
   limitations: [
-    "Los rangos de consenso se basan sobre todo en duración e intensidad, no en una cifra universal.",
-    "Intakes de 90–120 g/h aparecen en literatura reciente solo con carbohidratos de múltiple transporte y entrenamiento intestinal.",
-    "La intensidad absoluta baja puede justificar el extremo inferior del rango.",
+    ft("eng.c96b266"),
+    ft("eng.45b3f96"),
+    ft("eng.7927557"),
   ],
 };
 
@@ -39,7 +40,7 @@ function durationBand(minutes: number): DurationBand {
       max: 0,
       mouthRinseOptional: false,
       multipleTransportable: false,
-      why: "Por debajo de ~45 min, las reservas endógenas suelen bastar y las guías no proponen ingesta exógena sistemática.",
+      why: ft("eng.be9bc45"),
     };
   }
   if (minutes < 75) {
@@ -49,7 +50,7 @@ function durationBand(minutes: number): DurationBand {
       max: 30,
       mouthRinseOptional: true,
       multipleTransportable: false,
-      why: "Entre 45 y 75 min, ACSM/ISSN contemplan cantidades pequeñas o enjuague bucal con carbohidratos, sobre todo si la intensidad es alta.",
+      why: ft("eng.aba0316"),
     };
   }
   if (minutes < 150) {
@@ -59,7 +60,7 @@ function durationBand(minutes: number): DurationBand {
       max: 60,
       mouthRinseOptional: false,
       multipleTransportable: false,
-      why: "Para ejercicio de 1–2,5 h, el consenso ACSM/IOC/ISSN sitúa el objetivo habitual en 30–60 g/h. No se aplica como cifra única: el rango se estrecha con intensidad y objetivo.",
+      why: ft("eng.cd94e0e"),
     };
   }
   if (minutes <= 180) {
@@ -70,8 +71,8 @@ function durationBand(minutes: number): DurationBand {
       mouthRinseOptional: false,
       multipleTransportable: true,
       gutTraining:
-        "A partir de ~2,5 h, intakes altos se toleran mejor si se ha entrenado el intestino y se combinan glucosa y fructosa.",
-      why: "Hasta 3 h (180 min) se usa un rango de transición 2,5–3 h: no se salta automáticamente a 90 g/h.",
+        ft("eng.14d5818"),
+      why: ft("eng.9256c3c"),
     };
   }
   return {
@@ -81,8 +82,8 @@ function durationBand(minutes: number): DurationBand {
     mouthRinseOptional: false,
     multipleTransportable: true,
     gutTraining:
-      "Para >2,5–3 h, ACSM/IOC citan hasta 90 g/h con múltiples transportadores. 90–120 g/h existe en estudios recientes, pero no es el valor por defecto recreativo.",
-    why: "En esfuerzos prolongados (>2,5–3 h) el consenso sitúa el techo habitual en 60–90 g/h, no en una dosis fija.",
+      ft("eng.be5f287"),
+    why: ft("eng.34d6b9a"),
   };
 }
 
@@ -102,19 +103,19 @@ function sportPracticalFactor(sport: SportId): { delta: number; note?: string } 
   if (sport === "running" || sport === "trail") {
     return {
       delta: -5,
-      note: "En carrera a pie la tolerancia gastrointestinal suele ser más limitada que en ciclismo; se prioriza el extremo práctico del rango, no una fisiología distinta.",
+      note: ft("eng.8d570d8"),
     };
   }
   if (sport === "hiking") {
     return {
       delta: -12,
-      note: "El senderismo suele tener intensidad absoluta menor y más oportunidades de comida real; se usa la parte baja del rango de duración.",
+      note: ft("eng.c5b286c"),
     };
   }
   if (sport === "football") {
     return {
       delta: -8,
-      note: "El fútbol es intermitente; las guías de resistencia continua se aplican con cautela y por tiempo efectivo de alta demanda.",
+      note: ft("eng.0260d90"),
     };
   }
   return { delta: 0 };
@@ -147,20 +148,20 @@ export function calculateCarbohydrate(input: PlannerInput): CarbohydrateTarget {
 
   const hours = input.durationMinutes / 60;
   const assumptions = [
-    `Duración ${input.durationMinutes} min → banda de consenso asociada.`,
-    `Intensidad ${input.intensity} y objetivo ${input.goal} desplazan el punto típico dentro de la banda, no inventan un nuevo techo.`,
+    ft("eng.cho.durationBand", { min: input.durationMinutes }),
+    ft("eng.cho.shift", { intensity: ft(`eng.intensity.${input.intensity}`), goal: ft(`eng.goal.${input.goal}`) }),
   ];
   if (sport.note) assumptions.push(sport.note);
   if (input.durationMinutes >= 150) {
-    assumptions.push("Por encima de ~60 g/h se recomienda combinar fuentes (p. ej. glucosa + fructosa), no solo un único azúcar.");
+    assumptions.push(ft("eng.a25d753"));
   }
 
   const warnings: string[] = [];
   if (max >= 75) {
-    warnings.push("Intakes altos aumentan el riesgo de molestias digestivas si no se han probado en entrenamiento.");
+    warnings.push(ft("eng.f1993b7"));
   }
   if (input.durationMinutes < 45 && input.goal === "perform") {
-    warnings.push("En esfuerzos cortos, un enjuague bucal con carbohidratos es una opción descrita en la literatura; no es obligatorio.");
+    warnings.push(ft("eng.902cfc8"));
   }
 
   return {

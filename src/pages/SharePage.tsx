@@ -4,8 +4,10 @@ import { FuelLink as Link } from "@/components/FuelLink";
 import { Seo } from "@/components/Seo";
 import { decodePublicPlan } from "@/features/nutrition-engine";
 import { formatDuration, SPORT_LABELS } from "@/lib/labels";
+import { ft, useFt } from "@/i18n";
 
 export function SharePage() {
+  useFt();
   const [params] = useSearchParams();
   const [copied, setCopied] = useState(false);
   const decoded = params.get("p") ? decodePublicPlan(params.get("p") ?? "") : null;
@@ -13,16 +15,16 @@ export function SharePage() {
   if (!decoded) {
     return (
       <div className="sf-container py-16">
-        <h1 className="font-display text-3xl">Plan no disponible</h1>
-        <p className="mt-3">Este enlace no incluye datos privados y puede haber caducado en este dispositivo.</p>
+        <h1 className="font-display text-3xl">{ft("ui.b00e345")}</h1>
+        <p className="mt-3">{ft("ui.b36aea5")}</p>
         <Link to="/planner" className="sf-btn mt-4 inline-flex bg-fuel-600 text-white">
-          Crear mi plan
+          {ft("ui.a419e2d")}
         </Link>
       </div>
     );
   }
 
-  const title = `Mi plan para ${formatDuration(decoded.durationMinutes)} de ${SPORT_LABELS[decoded.sport]}`;
+  const title = ft("ui.res.shareTitle", { d: formatDuration(decoded.durationMinutes), sport: SPORT_LABELS[decoded.sport] });
 
   async function shareOrCopy() {
     const url = window.location.href;
@@ -42,10 +44,10 @@ export function SharePage() {
     <div className="sf-container max-w-2xl py-10 sm:py-12">
       <Seo
         title={`${title} — PedalMap Fuel`}
-        description={`${decoded.carbohydratePerHourLabel}. Estrategia pública sin peso ni email.`}
+        description={ft("ui.share.desc", { cho: decoded.carbohydratePerHourLabel })}
         path="/plan/compartido"
       />
-      <p className="text-xs uppercase tracking-[0.2em] text-fuel-700">Tarjeta compartible</p>
+      <p className="text-xs uppercase tracking-[0.2em] text-fuel-700">{ft("ui.72289cb")}</p>
       <h1 className="mt-2 font-display text-3xl sm:text-4xl">{title}</h1>
       <div className="sf-card mt-6 space-y-4 p-5 sm:p-6">
         <p className="font-display text-xl">{SPORT_LABELS[decoded.sport]} · {formatDuration(decoded.durationMinutes)}</p>
@@ -54,13 +56,13 @@ export function SharePage() {
         <p>{decoded.electrolyteLabel}</p>
         <p className="rounded-2xl bg-fuel-50 px-4 py-3 text-ink-700">{decoded.strategySummary}</p>
       </div>
-      <p className="mt-4 text-sm text-ink-700">Este enlace no muestra peso, email ni datos privados.</p>
+      <p className="mt-4 text-sm text-ink-700">{ft("ui.f13243c")}</p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <button type="button" className="sf-btn w-full border sm:w-auto" onClick={() => void shareOrCopy()}>
-          {copied ? "Enlace copiado" : "Compartir o copiar enlace"}
+          {copied ? ft("ui.res.copied") : ft("ui.share.copy")}
         </button>
         <Link to="/planner" className="sf-btn w-full bg-fuel-600 text-white sm:w-auto">
-          Crear el mío
+          {ft("ui.f75bff3")}
         </Link>
       </div>
     </div>

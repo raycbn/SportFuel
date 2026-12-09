@@ -1,4 +1,5 @@
 import type { ActivityGoal, Intensity, NutritionRuleMeta, SportId } from "../models/types";
+import { ft } from "@/i18n";
 
 export interface CaffeineStrategy {
   active: boolean;
@@ -30,10 +31,10 @@ const META: NutritionRuleMeta = {
     "issn-2023-coffee-sports",
   ],
   limitations: [
-    "La respuesta a la cafeína es muy individual y depende de la genética, el hábito y la sensibilidad.",
-    "Fuel no conoce el consumo diario total de cafeína del usuario; las cantidades mostradas son orientativas para esta sesión.",
-    "No se contemplan interacciones con medicación específica.",
-    "No se recomienda para esfuerzos muy cortos o muy prolongados sin supervisión.",
+    ft("eng.9e974d6"),
+    ft("eng.42f74a3"),
+    ft("eng.424db6d"),
+    ft("eng.ae3d4e1"),
   ],
 };
 
@@ -103,45 +104,45 @@ export function calculateCaffeineStrategy(input: {
   if (totalMax > singleCap) {
     totalMax = singleCap;
     capped = true;
-    capReason = `Se limita a ${singleCap} mg como medida prudencial, aunque el cálculo por peso sugiriera una cantidad mayor.`;
+    capReason = ft("eng.caf.cap", { mg: singleCap });
   }
 
   totalMin = clamp(totalMin, 30, totalMax);
   totalMax = clamp(totalMax, totalMin, singleCap);
 
-  let timing = "45–60 min antes de la salida para cápsulas, geles o bebidas.";
+  let timing = ft("eng.28e3415");
   if (isShortEffort) {
-    timing = "Para esfuerzos menores de ~45 min, el beneficio de la cafeína es limitado. Si decides usarla, 30–45 min antes puede ser suficiente.";
+    timing = ft("eng.605088f");
   }
 
   let summary = "";
   if (isShortEffort) {
-    summary = "Esfuerzo corto: la cafeína puede tener un efecto limitado en el rendimiento.";
+    summary = ft("eng.d037c30");
   } else if (isLongEffort) {
-    summary = `Plan con cafeína orientado a esfuerzo prolongado: ${totalMin}–${totalMax} mg en una toma previa. En esfuerzos muy largos, una segunda toma pequeña a partir de la segunda hora puede considerarse, siempre que la dosis total no supere los 400 mg.`;
+    summary = ft("eng.caf.long", { min: totalMin, max: totalMax });
   } else {
-    summary = `Estrategia de cafeína moderada: ${totalMin}–${totalMax} mg como objetivo orientativo para esta sesión.`;
+    summary = ft("eng.caf.moderate", { min: totalMin, max: totalMax });
   }
 
   const sourceGuidance = [
-    "Café solo o americano: fuente habitual, absorción moderada.",
-    "Gel con cafeína: absorción más rápida; puede acortar ligeramente el timing.",
-    "Bebida deportiva con cafeína: combina cafeína y carbohidratos; verifica la concentración.",
-    "Goma/cápsula de cafeína: formato controlado; timing más predecible.",
+    ft("eng.431bb2c"),
+    ft("eng.a45cbca"),
+    ft("eng.25aa7b2"),
+    ft("eng.4b3e616"),
   ];
 
   let habitNote = "";
   if (habit === "none") {
-    habitNote = "Si no estás habituado, empieza por la parte baja del rango para evaluar tu respuesta.";
+    habitNote = ft("eng.9f4e318");
   } else if (habit === "low" || habit === "moderate" || habit === "high") {
-    habitNote = "Si estás acostumbrado a consumir cafeína, prueba la estrategia durante entrenamientos antes de usarla en competición.";
+    habitNote = ft("eng.7fcd0eb");
   }
 
-  const sleepWarning = "La cafeína puede afectar al sueño. Ten en cuenta la hora prevista de descanso.";
-  const stackingWarning = "La cafeína de café, geles, bebidas y suplementos se suma. Comprueba la etiqueta de tus productos para evitar acumular cantidades no previstas.";
+  const sleepWarning = ft("eng.22e6ecc");
+  const stackingWarning = ft("eng.83bef67");
 
   const disclaimer =
-    "Las recomendaciones son orientativas y no sustituyen el consejo de un profesional sanitario. Si estás embarazada, tienes condiciones cardiorrespiratorias, tomas medicación o sufres ansiedad, consulta antes de consumir cafeína.";
+    ft("eng.971e02d");
 
   return {
     active: true,

@@ -1,6 +1,7 @@
 import type { ElectrolyteEstimate, HydrationTarget, PlannerInput } from "../models/types";
 import { OUTPUT_CAPS } from "../rules/limits";
 import { clamp, roundTo } from "./validate";
+import { ft } from "@/i18n";
 
 const META = {
   ruleId: "sodium-contextual-not-megadose",
@@ -8,9 +9,9 @@ const META = {
   reviewedAt: "2026-08-15",
   evidenceSources: ["sawka-2007-acsm-fluid", "acsm-1996-fluid", "thomas-2016-acsm"],
   limitations: [
-    "La concentración de sodio en sudor varía típicamente ~20–80 mmol/L entre personas.",
-    "No hay una megadosis universal ni un valor único en mg/h que sirva para todos.",
-    "Sin test de sodio en sudor, solo se puede ofrecer un rango contextual.",
+    ft("eng.f064a60"),
+    ft("eng.580ec58"),
+    ft("eng.7afcde3"),
   ],
 };
 
@@ -23,10 +24,10 @@ export function calculateElectrolytes(input: PlannerInput, hydration: HydrationT
       sodiumMgPerHourMin: 0,
       sodiumMgPerHourMax: 0,
       contextualNote:
-        "En sesiones cortas y no calurosas, la dieta habitual suele cubrir el sodio. No se propone un suplemento específico.",
-      assumptions: ["Duración <60 min y temperatura <25 °C."],
+        ft("eng.1a85a9c"),
+      assumptions: [ft("eng.f60dc02")],
       warnings: [],
-      why: "Las position stands de fluidos sitúan el interés del sodio en bebida sobre todo en ejercicio más largo o con altas pérdidas.",
+      why: ft("eng.ecb54ae"),
       meta: META,
     };
   }
@@ -43,8 +44,8 @@ export function calculateElectrolytes(input: PlannerInput, hydration: HydrationT
   );
 
   const warnings = [
-    "Esto no es una prescripción de pastillas de sal ni una megadosis.",
-    "Si eres “salty sweater”, tienes calambres recurrentes o entrenas muchas horas con calor, un profesional puede individualizar mejor que este rango.",
+    ft("eng.3afb894"),
+    ft("eng.0c33ef0"),
   ];
 
   return {
@@ -52,13 +53,13 @@ export function calculateElectrolytes(input: PlannerInput, hydration: HydrationT
     sodiumMgPerHourMin: min,
     sodiumMgPerHourMax: Math.max(min, max),
     contextualNote:
-      "El rango se obtiene multiplicando el fluido estimado por concentraciones habituales de bebidas deportivas (~300–700 mg/L), coherentes con el ancla histórica ACSM de 0,5–0,7 g/L. No equivale a tu pérdida real de sodio.",
+      ft("eng.cec440c"),
     assumptions: [
-      "No se midió sodio en sudor.",
-      "Se usan concentraciones de bebida descritas en literatura, no pérdidas individuales.",
+      ft("eng.484b16b"),
+      ft("eng.4b19c6e"),
     ],
     warnings,
-    why: "ACSM recomienda individualizar electrolitos. Sin dato individual, solo es honesto mostrar un intervalo contextual ligado al fluido, con techo conservador.",
+    why: ft("eng.6cbd0dd"),
     meta: META,
   };
 }

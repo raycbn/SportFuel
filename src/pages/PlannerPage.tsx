@@ -22,8 +22,9 @@ import { extractRouteSummary, parsePedalMapContext, type PedalMapContext } from 
 import { GOAL_LABELS, INTENSITY_LABELS, PREFERENCE_LABELS, SPORT_LABELS, SPORT_READY } from "@/lib/labels";
 import { clearSweatRate, readSweatRate } from "@/lib/sweat-store";
 import { useFuelAuth } from "@/contexts/AuthContext";
+import { ft, useFt, getFuelLocale, FUEL_INTL_TAG } from "@/i18n";
 
-const STEPS = ["Deporte", "Duración", "Intensidad", "Condiciones", "Opcional"];
+const STEP_KEYS = ["ui.step.sport", "ui.step.duration", "ui.step.intensity", "ui.step.conditions", "ui.step.optional"] as const;
 
 function defaultDuration(sport: SportId): number {
   if (sport === "hiking") return 240;
@@ -41,6 +42,7 @@ function formatDuration(minutes: number): string {
 }
 
 export function PlannerPage() {
+  useFt();
   const navigate = useFuelNavigate();
   const [params] = useSearchParams();
   const [step, setStep] = useState(0);
@@ -133,7 +135,7 @@ export function PlannerPage() {
 
   function calculate() {
     if (issues.length) {
-      setError(issues[0]?.message ?? "Revisa los datos.");
+      setError(issues[0]?.message ?? ft("ui.8862fef"));
       return;
     }
     console.log('[fuel] calculate() called form sport=' + form.sport + ' duration=' + form.durationMinutes + ' distance=' + form.distanceKm + ' elevation=' + form.elevationGainM + ' temperature=' + form.temperatureC);
@@ -163,48 +165,48 @@ export function PlannerPage() {
   return (
     <div className="sf-container py-8 sm:py-12">
       <Seo
-        title="Crear mi plan — PedalMap Fuel"
-        description="Modo rápido: deporte, duración, intensidad, peso y temperatura. Recibe un plan de carbohidratos, hidratación y qué llevar."
+        title={ft("ui.eec9b1c")}
+        description={ft("ui.cb906be")}
         path="/planner"
       />
-      <p className="text-sm text-fuel-700">Dime qué vas a hacer y te digo cómo prepararte.</p>
-      <h1 className="mt-2 font-display text-3xl sm:text-4xl">Preparar mi salida</h1>
+      <p className="text-sm text-fuel-700">{ft("ui.1ad6f3b")}</p>
+      <h1 className="mt-2 font-display text-3xl sm:text-4xl">{ft("ui.aaf2329")}</h1>
 
       {pedalMapContext && routeSummary ? (
         <div className="mt-6 sf-card p-5 sm:p-6">
-          <p className="text-xs uppercase tracking-[0.2em] text-fuel-700">Tu salida de PedalMap</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-fuel-700">{ft("ui.b546c99")}</p>
           <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {routeSummary.distanceKm !== undefined ? (
               <div>
-                <p className="text-xs text-ink-700">Distancia</p>
-                <p className="font-display text-lg font-semibold">{routeSummary.distanceKm.toLocaleString("es-ES")} km</p>
+                <p className="text-xs text-ink-700">{ft("ui.3975ce4")}</p>
+                <p className="font-display text-lg font-semibold">{routeSummary.distanceKm.toLocaleString(FUEL_INTL_TAG[getFuelLocale()])} km</p>
               </div>
             ) : null}
             {routeSummary.elevationGainM !== undefined ? (
               <div>
-                <p className="text-xs text-ink-700">Desnivel</p>
-                <p className="font-display text-lg font-semibold">+{routeSummary.elevationGainM.toLocaleString("es-ES")} m</p>
+                <p className="text-xs text-ink-700">{ft("ui.cb9fa2d")}</p>
+                <p className="font-display text-lg font-semibold">+{routeSummary.elevationGainM.toLocaleString(FUEL_INTL_TAG[getFuelLocale()])} m</p>
               </div>
             ) : null}
             {routeSummary.durationMinutes !== undefined ? (
               <div>
-                <p className="text-xs text-ink-700">Duración</p>
+                <p className="text-xs text-ink-700">{ft("ui.63ce53f")}</p>
                 <p className="font-display text-lg font-semibold">{formatDuration(routeSummary.durationMinutes)}</p>
               </div>
             ) : null}
             {routeSummary.temperatureC !== undefined ? (
               <div>
-                <p className="text-xs text-ink-700">Temperatura</p>
+                <p className="text-xs text-ink-700">{ft("ui.df12789")}</p>
                 <p className="font-display text-lg font-semibold">{routeSummary.temperatureC} ºC</p>
               </div>
             ) : null}
           </div>
-          <p className="mt-3 text-xs text-ink-700">Puedes ajustar estos datos antes de preparar tu plan.</p>
+          <p className="mt-3 text-xs text-ink-700">{ft("ui.2925fae")}</p>
         </div>
       ) : null}
 
-      <ol className="mt-6 flex flex-wrap gap-2 text-xs" aria-label="Pasos">
-        {STEPS.map((label, index) => (
+      <ol className="mt-6 flex flex-wrap gap-2 text-xs" aria-label={ft("ui.3eb0445")}>
+        {STEP_KEYS.map((stepKey) => ft(stepKey)).map((label, index) => (
           <li key={label} className={`rounded-full px-3 py-1 ${index === step ? "bg-ink-900 text-white" : "bg-white text-ink-700"}`}>
             {index + 1}. {label}
           </li>
@@ -226,17 +228,17 @@ export function PlannerPage() {
         >
           {step === 0 ? (
             <fieldset>
-              <legend className="font-display text-xl">Deporte</legend>
+              <legend className="font-display text-xl">{ft("ui.1d425da")}</legend>
               <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {SPORT_READY.map((sport) => (
                   <Choice key={sport} active={form.sport === sport} onClick={() => pickSport(sport as SportId)} label={SPORT_LABELS[sport]} />
                 ))}
               </div>
               <div className="mt-4 space-y-4">
-                <NumberField label="Duración (min)" value={form.durationMinutes} min={15} max={720} onChange={(value) => update("durationMinutes", value)} />
+                <NumberField label={ft("ui.2acd542")} value={form.durationMinutes} min={15} max={720} onChange={(value) => update("durationMinutes", value)} />
                 {form.sport !== "football" ? (
                   <NumberField
-                    label="Distancia (km, opcional)"
+                    label={ft("ui.a74341e")}
                     value={form.distanceKm ?? 0}
                     min={0}
                     max={400}
@@ -246,7 +248,7 @@ export function PlannerPage() {
                 ) : null}
                 {form.sport === "cycling" || form.sport === "trail" || form.sport === "hiking" ? (
                   <NumberField
-                    label="Desnivel (m, opcional)"
+                    label={ft("ui.d69a975")}
                     value={form.elevationGainM ?? 0}
                     min={0}
                     max={8000}
@@ -259,7 +261,7 @@ export function PlannerPage() {
 
           {step === 1 ? (
             <fieldset>
-              <legend className="font-display text-xl">Intensidad</legend>
+              <legend className="font-display text-xl">{ft("ui.b998e73")}</legend>
               <div className="mt-4 grid gap-2">
                 {(Object.keys(INTENSITY_LABELS) as Intensity[]).map((intensity) => (
                   <Choice key={intensity} active={form.intensity === intensity} onClick={() => update("intensity", intensity)} label={INTENSITY_LABELS[intensity]} />
@@ -270,10 +272,10 @@ export function PlannerPage() {
 
           {step === 2 ? (
             <fieldset className="space-y-4">
-              <legend className="font-display text-xl">Condiciones</legend>
-              <NumberField label="Peso (kg)" value={form.bodyMassKg} min={40} max={150} onChange={(value) => update("bodyMassKg", value)} />
-              <NumberField label="Temperatura (°C)" value={form.temperatureC} min={-5} max={45} onChange={(value) => update("temperatureC", value)} />
-              <p className="text-sm font-medium">Objetivo</p>
+              <legend className="font-display text-xl">{ft("ui.9a5b796")}</legend>
+              <NumberField label={ft("ui.bb4de69")} value={form.bodyMassKg} min={40} max={150} onChange={(value) => update("bodyMassKg", value)} />
+              <NumberField label={ft("ui.fc41752")} value={form.temperatureC} min={-5} max={45} onChange={(value) => update("temperatureC", value)} />
+              <p className="text-sm font-medium">{ft("ui.fb097b2")}</p>
               <div className="grid gap-2">
                 {(Object.keys(GOAL_LABELS) as ActivityGoal[]).map((goal) => (
                   <Choice key={goal} active={form.goal === goal} onClick={() => update("goal", goal)} label={GOAL_LABELS[goal]} />
@@ -284,15 +286,15 @@ export function PlannerPage() {
 
           {step === 3 ? (
             <fieldset className="space-y-4">
-              <legend className="font-display text-xl">Opcional</legend>
-              <p className="text-sm text-ink-700">No hace falta para obtener un plan. Sirve para adaptarlo a tu estilo.</p>
-              <p className="text-sm font-medium">Preferencia</p>
+              <legend className="font-display text-xl">{ft("ui.7a5984b")}</legend>
+              <p className="text-sm text-ink-700">{ft("ui.6236a5e")}</p>
+              <p className="text-sm font-medium">{ft("ui.c0f3fc8")}</p>
               <div className="grid gap-2">
                 {(Object.keys(PREFERENCE_LABELS) as FuelPreference[]).map((pref) => (
                   <Choice key={pref} active={form.fuelPreference === pref} onClick={() => update("fuelPreference", pref)} label={PREFERENCE_LABELS[pref]} />
                 ))}
               </div>
-              <p className="text-sm font-medium">Qué tengo en casa</p>
+              <p className="text-sm font-medium">{ft("ui.dcc3cff")}</p>
               <div className="grid grid-cols-2 gap-2">
                 {DEFAULT_PANTRY_IDS.map((id) => {
                   const product = getProduct(id);
@@ -315,7 +317,7 @@ export function PlannerPage() {
                 })}
               </div>
               <NumberField
-                label="Tasa de sudoración (L/h, opcional)"
+                label={ft("ui.63085b7")}
                 value={form.sweatRateLPerHour ?? 0}
                 min={0}
                 max={3.5}
@@ -323,14 +325,14 @@ export function PlannerPage() {
               />
               {storedSweat ? (
                 <p className="text-xs text-ink-700">
-                  Última medición en este dispositivo: {storedSweat.litersPerHour} L/h.{" "}
+                  {ft("ui.planner.lastSweat", { v: storedSweat.litersPerHour })}{" "}
                   <button type="button" className="underline" onClick={() => { clearSweatRate(); update("sweatRateLPerHour", undefined); }}>
-                    Quitar
+                    {ft("ui.be78bcf")}
                   </button>
                 </p>
               ) : (
                 <p className="text-xs text-ink-700">
-                  Si no la tienes, el motor usa un rango por temperatura. Mídela en{" "}
+                  {ft("ui.planner.noSweat")}{" "}
                   <Link className="text-fuel-700 underline" to="/calculators/sweat-rate">
                     /calculators/sweat-rate
                   </Link>
@@ -343,7 +345,7 @@ export function PlannerPage() {
                   checked={Boolean(form.clinicalFlags?.length)}
                   onChange={(event) => update("clinicalFlags", event.target.checked ? (["other-clinical"] as ClinicalFlag[]) : [])}
                 />
-                Tengo una condición clínica relevante (diabetes, enfermedad renal/cardiovascular, embarazo, TCA, alergia grave u otra) y no quiero un plan personalizado.
+                {ft("ui.94a3539")}
               </label>
               <div className="space-y-2">
                 <label className="flex items-start gap-2 text-sm">
@@ -356,7 +358,7 @@ export function PlannerPage() {
                         return;
                       }
                       if (!isPremium) {
-                        setError("El Modo Competición es una función Premium. Puedes probar el plan normal sin límite.");
+                        setError(ft("ui.bc39c63"));
                         return;
                       }
                       setCompetition(true);
@@ -364,28 +366,28 @@ export function PlannerPage() {
                     }}
                   />
                   <span>
-                    <span className="font-medium">Modo competición</span>
+                    <span className="font-medium">{ft("ui.658dbd1")}</span>
                     <span className="block text-xs text-ink-700">
-                      Timeline estructurado por horarios, cantidades exactas por evento y estrategia de emergencia. Solo para Premium.
+                      {ft("ui.6b6e522")}
                     </span>
                   </span>
                 </label>
                 {competition && !isPremium ? (
                   <p className="text-sm text-fuel-700">
-                    ¿Quieres acceder al Modo Competición?{" "}
+                    {ft("ui.planner.wantCompetition")}{" "}
                     <Link className="underline" to="/premium">
-                      Ver planes Premium
+                      {ft("ui.33d5b6a")}
                     </Link>
                     .
                   </p>
                 ) : null}
                 <div className="space-y-2">
-                  <p className="text-sm font-medium">Tolerancia digestiva</p>
+                  <p className="text-sm font-medium">{ft("ui.f873b99")}</p>
                   <div className="grid gap-2 sm:grid-cols-3">
                     {[
-                      { value: "low", label: "Baja", description: "Tomas más pequeñas y frecuentes." },
-                      { value: "normal", label: "Normal", description: "Estrategia estándar." },
-                      { value: "trained", label: "Entrenada", description: "Mayor tolerancia a tomas densas en esfuerzos largos." },
+                      { value: "low", label: ft("ui.8919b40"), description: ft("ui.332e830") },
+                      { value: "normal", label: ft("ui.45e118d"), description: ft("ui.306396b") },
+                      { value: "trained", label: ft("ui.c157007"), description: ft("ui.d93fdbd") },
                     ].map((option) => (
                       <label key={option.value} className="flex items-start gap-2 rounded-2xl border p-3 text-sm">
                         <input
@@ -405,9 +407,9 @@ export function PlannerPage() {
                   </div>
                   {digestiveTolerance && !isPremium ? (
                     <p className="text-sm text-fuel-700">
-                      La adaptación digestiva avanzada es una función Premium.{" "}
+                      {ft("ui.planner.digestivePremium")}{" "}
                       <Link className="underline" to="/premium">
-                        Ver planes Premium
+                        {ft("ui.33d5b6a")}
                       </Link>
                       .
                     </p>
@@ -421,25 +423,25 @@ export function PlannerPage() {
                       onChange={(event) => setCaffeinePreferred(event.target.checked)}
                     />
                     <span>
-                      <span className="font-medium">Incluir estrategia de cafeína</span>
+                      <span className="font-medium">{ft("ui.77e5110")}</span>
                       <span className="block text-xs text-ink-700">
-                        La cafeína puede mejorar el rendimiento en algunas personas, pero la respuesta individual varía.
+                        {ft("ui.9514e01")}
                       </span>
                     </span>
                   </label>
                   {caffeinePreferred ? (
                     <div className="space-y-3 rounded-2xl border p-4">
                       <p className="text-xs text-ink-700">
-                        Las recomendaciones son orientativas y no sustituyen el consejo de un profesional sanitario.
+                        {ft("ui.41e6bdc")}
                       </p>
                       <div>
-                        <p className="text-sm font-medium">Hábito de cafeína</p>
+                        <p className="text-sm font-medium">{ft("ui.bf71fe3")}</p>
                         <div className="mt-2 grid gap-2 sm:grid-cols-2">
                           {[
-                            { value: "none", label: "No consumo", description: "Sin cafeína habitual." },
-                            { value: "low", label: "Ocasional", description: "Menos de 1 taza/día." },
-                            { value: "moderate", label: "Moderado", description: "1–3 tazas/día." },
-                            { value: "high", label: "Habitual", description: "Más de 3 tazas/día." },
+                            { value: "none", label: ft("ui.5530f2a"), description: ft("ui.595acb8") },
+                            { value: "low", label: ft("ui.872dfe6"), description: ft("ui.5c7524f") },
+                            { value: "moderate", label: ft("ui.fd08554"), description: ft("ui.3a50afe") },
+                            { value: "high", label: ft("ui.93728bd"), description: ft("ui.59f12dc") },
                           ].map((option) => (
                             <label key={option.value} className="flex items-start gap-2 rounded-xl border p-2 text-xs">
                               <input
@@ -458,12 +460,12 @@ export function PlannerPage() {
                         </div>
                       </div>
                       <div>
-                        <p className="text-sm font-medium">Sensibilidad a la cafeína</p>
+                        <p className="text-sm font-medium">{ft("ui.e0e4586")}</p>
                         <div className="mt-2 grid gap-2 sm:grid-cols-3">
                           {[
-                            { value: "sensitive", label: "Sensible", description: "Efectos intensos con poca cantidad." },
-                            { value: "normal", label: "Normal", description: "Respuesta estándar." },
-                            { value: "resistant", label: "Resistente", description: "Necesita más cantidad para notar efecto." },
+                            { value: "sensitive", label: ft("ui.6f4ce2d"), description: ft("ui.94e309f") },
+                            { value: "normal", label: ft("ui.45e118d"), description: ft("ui.d92b38a") },
+                            { value: "resistant", label: ft("ui.f810017"), description: ft("ui.09a4f2d") },
                           ].map((option) => (
                             <label key={option.value} className="flex items-start gap-2 rounded-xl border p-2 text-xs">
                               <input
@@ -483,9 +485,9 @@ export function PlannerPage() {
                       </div>
                       {caffeinePreferred && !isPremium ? (
                         <p className="text-sm text-fuel-700">
-                          La estrategia de cafeína avanzada es una función Premium.{" "}
+                          {ft("ui.planner.caffeinePremium")}{" "}
                           <Link className="underline" to="/premium">
-                            Ver planes Premium
+                            {ft("ui.33d5b6a")}
                           </Link>
                           .
                         </p>
@@ -506,11 +508,11 @@ export function PlannerPage() {
           <div className="flex flex-col gap-3 sm:flex-row">
             {step > 0 ? (
               <button type="button" className="sf-btn w-full border sm:w-auto" onClick={() => setStep((value) => value - 1)}>
-                Atrás
+                {ft("ui.0e715a7")}
               </button>
             ) : null}
             <button type="submit" className="sf-btn w-full bg-fuel-600 text-white sm:w-auto">
-              {step < 4 ? "Continuar" : "Crear plan"}
+              {step < 4 ? ft("ui.planner.continue") : ft("ui.planner.create")}
             </button>
             {step < 4 ? (
               <button
@@ -522,7 +524,7 @@ export function PlannerPage() {
                   setStep(4);
                 }}
               >
-                Calcular ya (modo rápido)
+                {ft("ui.7f4191c")}
               </button>
             ) : null}
           </div>
@@ -533,12 +535,12 @@ export function PlannerPage() {
             <PlanResult plan={plan} onNeedAuth={() => navigate("/register?next=/planner")} routeSummary={routeSummary} />
           ) : (
             <aside className="sf-card p-6 text-ink-700">
-              <p className="font-display text-xl text-ink-900">Modo rápido</p>
-              <p className="mt-2">Deporte + duración + intensidad + peso + temperatura. El resto es opcional.</p>
+              <p className="font-display text-xl text-ink-900">{ft("ui.7d09e4d")}</p>
+              <p className="mt-2">{ft("ui.1d84e1a")}</p>
               <p className="mt-4 text-sm">
-                ¿Quieres afinar hidratación? Usa la{" "}
+                {ft("ui.planner.refine")}{" "}
                 <Link className="text-fuel-700 underline" to="/calculators/sweat-rate">
-                  tasa de sudoración
+                  {ft("ui.7bff28b")}
                 </Link>
                 .
               </p>

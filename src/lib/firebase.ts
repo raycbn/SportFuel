@@ -7,6 +7,7 @@ import {
   type Auth,
   type User,
 } from "firebase/auth";
+import { ft } from "@/i18n";
 
 export interface FirebaseConfig {
   apiKey: string;
@@ -69,7 +70,7 @@ export function onFirebaseAuthChanged(
 
 export async function signInWithFuelHandoff(customToken: string): Promise<User> {
   const auth = getFirebaseAuth();
-  if (!auth) throw new Error("Firebase Auth no está configurado.");
+  if (!auth) throw new Error(ft("ui.408f455"));
   const credential = await signInWithCustomToken(auth, customToken);
   return credential.user;
 }

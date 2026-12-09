@@ -7,8 +7,10 @@ import { useFuelAuth } from "@/contexts/AuthContext";
 import { openSharedPremiumPortal, SharedBillingError, startSharedPremiumCheckout, type SharedCheckoutInterval } from "@/lib/billing";
 import { track } from "@/lib/analytics";
 import { buildSharedAccountSignInPath } from "@/lib/shared-account";
+import { fnum, ft, useFt } from "@/i18n";
 
 export function PremiumPage() {
+  useFt();
   const { user, localUser, plan, entitlementLoading, entitlementError } = useFuelAuth();
   const [params] = useSearchParams();
   const [interval, setInterval] = useState<SharedCheckoutInterval>(() =>
@@ -31,7 +33,7 @@ export function PremiumPage() {
     } catch (error) {
       const text = error instanceof SharedBillingError
         ? error.message
-        : "No se pudo abrir el checkout compartido. Intentalo de nuevo.";
+        : ft("ui.acf8a64");
       setMessage(text);
       setBusy(null);
     }
@@ -48,7 +50,7 @@ export function PremiumPage() {
     } catch (error) {
       const text = error instanceof SharedBillingError
         ? error.message
-        : "No se pudo abrir la gestion de facturacion.";
+        : ft("ui.8ca2442");
       setMessage(text);
       setBusy(null);
     }
@@ -62,35 +64,35 @@ export function PremiumPage() {
   return (
     <div className="sf-container max-w-3xl py-12">
       <Seo
-        title="Premium compartido - PedalMap Fuel"
-        description="Una sola suscripcion Premium para PedalMap y Fuel, con los mismos derechos de cuenta."
+        title={ft("ui.2d90ecf")}
+        description={ft("ui.10929b8")}
         path="/premium"
       />
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fuel-700">Una cuenta, dos productos</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fuel-700">{ft("ui.e5667d1")}</p>
       <h1 className="mt-2 font-display text-4xl">PedalMap Premium</h1>
       <p className="mt-4 text-ink-700">
-        Cuando una cuenta contrata Premium, el derecho se comparte entre PedalMap y Fuel. No hay una segunda suscripcion de Fuel: ambas aplicaciones consultan los derechos de la misma cuenta.
+        {ft("ui.9c78c2d")}
       </p>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         <article className="sf-card p-6">
           <h2 className="font-display text-2xl">Free</h2>
-          <p className="mt-1 text-ink-700">Para empezar sin pagar.</p>
+          <p className="mt-1 text-ink-700">{ft("ui.9eca916")}</p>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-700">
-            <li>Calculadoras y plan basico</li>
-            <li>Hasta 3 planes Fuel guardados</li>
-            <li>Funciones Premium avanzadas bloqueadas</li>
+            <li>{ft("ui.500ce7a")}</li>
+            <li>{ft("ui.e0b8bb9")}</li>
+            <li>{ft("ui.1ed6e50")}</li>
           </ul>
         </article>
         <article className="sf-card border-2 border-fuel-500/30 p-6">
-          <h2 className="font-display text-2xl">Premium compartido</h2>
+          <h2 className="font-display text-2xl">{ft("ui.024933b")}</h2>
           <p className="mt-1 text-fuel-700">{interval === "year" ? "39,99 EUR/anio" : "4,99 EUR/mes"}</p>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-700">
-            <li>Planes guardados ilimitados en Fuel</li>
-            <li>Timeline de competicion y estrategias avanzadas</li>
-            <li>Premium de PedalMap incluido con la misma suscripcion</li>
+            <li>{ft("ui.c51c47d")}</li>
+            <li>{ft("ui.3fa143f")}</li>
+            <li>{ft("ui.35bf5df")}</li>
           </ul>
-          <div className="mt-5 grid grid-cols-2 gap-2" aria-label="Periodicidad de Premium">
+          <div className="mt-5 grid grid-cols-2 gap-2" aria-label={ft("ui.6a9ba63")}>
             <button
               type="button"
               className={`rounded-full border px-3 py-2 text-sm ${interval === "month" ? "border-fuel-600 bg-fuel-600 text-white" : "border-ink-200"}`}
@@ -98,7 +100,7 @@ export function PremiumPage() {
               disabled={busy !== null}
               onClick={() => setInterval("month")}
             >
-              Mensual
+              {ft("ui.f1a8786")}
             </button>
             <button
               type="button"
@@ -107,13 +109,13 @@ export function PremiumPage() {
               disabled={busy !== null}
               onClick={() => setInterval("year")}
             >
-              Anual
+              {ft("ui.c87bca9")}
             </button>
           </div>
           {user && plan === "premium" ? (
             <div className="mt-5 space-y-3">
               <p className="rounded-xl bg-fuel-50 p-3 text-sm font-semibold text-ink-900" role="status">
-                Premium compartido activo en PedalMap y Fuel.
+                {ft("ui.3ae002e")}
               </p>
               <button
                 type="button"
@@ -121,16 +123,16 @@ export function PremiumPage() {
                 disabled={busy !== null}
                 onClick={() => void manageSubscription()}
               >
-                {busy === "portal" ? "Abriendo facturacion..." : "Gestionar suscripcion"}
+                {busy === "portal" ? ft("ui.10856b3") : ft("ui.2655d11")}
               </button>
             </div>
           ) : user && entitlementError ? (
             <div className="mt-5 space-y-3">
               <p className="text-sm text-red-700" role="alert">
-                No se pudo verificar el estado Premium de esta cuenta. Por seguridad, no iniciaremos otra suscripcion hasta verificarlo.
+                {ft("ui.8572c13")}
               </p>
               <button type="button" className="w-full rounded-full border px-5 py-3 font-semibold" onClick={() => window.location.reload()}>
-                Volver a comprobar
+                {ft("ui.34e8718")}
               </button>
             </div>
           ) : user && plan === "free" && !entitlementLoading ? (
@@ -140,25 +142,25 @@ export function PremiumPage() {
               disabled={!canStartCheckout}
               onClick={() => void startCheckout()}
             >
-              {busy === "checkout" ? "Abriendo checkout..." : `Activar Premium compartido (${interval === "year" ? "39,99 EUR/anio" : "4,99 EUR/mes"})`}
+              {busy === "checkout" ? ft("ui.prem.opening") : ft("ui.prem.activate", { price: interval === "year" ? ft("ui.prem.yearPrice", { p: fnum(39.99, { style: "currency", currency: "EUR" }) }) : ft("ui.prem.monthPrice", { p: fnum(4.99, { style: "currency", currency: "EUR" }) }) })}
             </button>
           ) : user && checkingAccount ? (
             <p className="mt-5 rounded-xl bg-fuel-50 p-3 text-sm" role="status">
-              Comprobando la suscripcion compartida antes de mostrar opciones de compra...
+              {ft("ui.a6cfc10")}
             </p>
           ) : (
             <div className="mt-5 space-y-3">
               <p className="text-sm text-ink-700">
                 {localUser
-                  ? "Tu cuenta local de Fuel no comparte la identidad de PedalMap. Conecta tu cuenta PedalMap para comprobar si ya tienes Premium y evitar duplicar suscripciones."
-                  : "Conecta tu cuenta de PedalMap para comprobar tus derechos actuales o activar la unica suscripcion compartida."}
+                  ? ft("ui.118040d")
+                  : ft("ui.f1b00cc")}
               </p>
               <button
                 type="button"
                 className="w-full rounded-full bg-ink-900 px-5 py-3 font-semibold text-white"
                 onClick={connectPedalMapAccount}
               >
-                Conectar cuenta de PedalMap
+                {ft("ui.fb0dfda")}
               </button>
             </div>
           )}
@@ -168,14 +170,14 @@ export function PremiumPage() {
       {message ? <p className="mt-5 rounded-xl bg-red-50 p-3 text-sm text-red-800" role="alert">{message}</p> : null}
       {params.get("checkout") === "success" && user && plan === "premium" ? (
         <p className="mt-5 rounded-xl bg-fuel-50 p-3 text-sm font-semibold" role="status">
-          Pago confirmado: Premium esta activo en PedalMap y Fuel.
+          {ft("ui.2bbd486")}
         </p>
       ) : null}
       <p className="mt-6 text-xs text-ink-700">
-        El checkout y la facturacion los gestiona PedalMap. Si la cuenta ya tiene una suscripcion activa o en prueba, el servidor bloquea una segunda compra.
+        {ft("ui.052542c")}
       </p>
       <Link to="/planner" className="mt-8 inline-block text-fuel-700">
-        Seguir con el plan gratis
+        {ft("ui.981a62e")}
       </Link>
     </div>
   );
