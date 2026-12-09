@@ -1,4 +1,4 @@
-import { CLINICAL_BLOCK_MESSAGE, DISCLAIMER, ENGINE_VERSION } from "../rules/limits";
+import { ENGINE_VERSION } from "../rules/limits";
 import type { NutritionPlan, PlannerInput } from "../models/types";
 import { calculateCarbohydrate } from "./carbohydrate";
 import { calculateCaffeineStrategy } from "./caffeine-strategy";
@@ -10,6 +10,7 @@ import { buildShoppingList, estimateOutingCost, matchPantry } from "./pantry-sho
 import { calculateDuring, calculatePreActivity, calculateRecovery } from "./pre-during-recovery";
 import { calculatePreRecoveryStrategy } from "./pre-recovery-strategy";
 import { validatePlannerInput } from "./validate";
+import { ft } from "@/i18n";
 
 function publicSlug(input: PlannerInput): string {
   const sport = input.sport;
@@ -51,13 +52,13 @@ export function buildNutritionPlan(input: PlannerInput): NutritionPlan {
     goal: input.goal,
     fuelPreference: input.fuelPreference,
     calculatorReady: !blocked,
-    blockedReason: blocked ? CLINICAL_BLOCK_MESSAGE : undefined,
+    blockedReason: blocked ? ft("eng.clinicalBlock") : undefined,
     summary: {
       carbohydratePerHourLabel: `${carbohydrate.gramsPerHourMin}–${carbohydrate.gramsPerHourMax} g/h`,
       hydrationPerHourLabel: `${hydration.mlPerHourMin}–${hydration.mlPerHourMax} ml/h`,
       electrolyteLabel: electrolytes.applicable
-        ? `${electrolytes.sodiumMgPerHourMin}–${electrolytes.sodiumMgPerHourMax} mg/h de sodio (orientativo)`
-        : "Sodio: la dieta habitual suele bastar en esta sesión",
+        ? ft("eng.sodiumRange", { min: electrolytes.sodiumMgPerHourMin, max: electrolytes.sodiumMgPerHourMax })
+        : ft("eng.e196348"),
     },
     carbohydrate,
     hydration,
@@ -68,7 +69,7 @@ export function buildNutritionPlan(input: PlannerInput): NutritionPlan {
     pantry,
     shoppingList,
     cost,
-    disclaimer: DISCLAIMER,
+    disclaimer: ft("eng.disclaimer"),
     engineVersion: ENGINE_VERSION,
     competitionStrategy,
     digestiveAdaptation,

@@ -1,3 +1,4 @@
+import { ft } from "@/i18n";
 ﻿export type SharedCheckoutInterval = "month" | "year";
 
 export class SharedBillingError extends Error {
@@ -36,7 +37,7 @@ function getApiError(body: Record<string, unknown>, response: Response, fallback
   const apiMessage = typeof body.error === "string" ? body.error : fallback;
   if (code === "already_subscribed") {
     return new SharedBillingError(
-      "Esta cuenta ya tiene una suscripcion activa o en prueba. No se creara otra suscripcion.",
+      ft("ui.0c1be97"),
       { code, status: response.status },
     );
   }
@@ -49,9 +50,9 @@ export async function startSharedPremiumCheckout(
   interval: SharedCheckoutInterval,
 ): Promise<{ url: string; interval: SharedCheckoutInterval }> {
   const base = apiBase();
-  if (!base) throw new SharedBillingError("La facturacion compartida no esta configurada.");
+  if (!base) throw new SharedBillingError(ft("ui.365f740"));
   if (!firebaseIdToken.trim()) {
-    throw new SharedBillingError("Inicia sesion con tu cuenta compartida de PedalMap.", { code: "auth_required" });
+    throw new SharedBillingError(ft("ui.51c008f"), { code: "auth_required" });
   }
 
   const response = await fetch(`${base}/stripe/checkout`, {
@@ -63,9 +64,9 @@ export async function startSharedPremiumCheckout(
     body: JSON.stringify({ product: "solo", interval }),
   });
   const body = await readJson(response);
-  if (!response.ok) throw getApiError(body, response, "No se pudo iniciar el checkout compartido.");
+  if (!response.ok) throw getApiError(body, response, ft("ui.8e50fb8"));
   if (!isHostedStripeUrl(body.url, "checkout.stripe.com")) {
-    throw new SharedBillingError("La URL de Checkout recibida no es valida.", { code: "checkout_url_invalid" });
+    throw new SharedBillingError(ft("ui.78116ac"), { code: "checkout_url_invalid" });
   }
   return { url: body.url, interval };
 }
@@ -73,9 +74,9 @@ export async function startSharedPremiumCheckout(
 /** Opens the existing PedalMap billing portal; Fuel never manages a separate subscription. */
 export async function openSharedPremiumPortal(firebaseIdToken: string): Promise<{ url: string }> {
   const base = apiBase();
-  if (!base) throw new SharedBillingError("La facturacion compartida no esta configurada.");
+  if (!base) throw new SharedBillingError(ft("ui.365f740"));
   if (!firebaseIdToken.trim()) {
-    throw new SharedBillingError("Inicia sesion con tu cuenta compartida de PedalMap.", { code: "auth_required" });
+    throw new SharedBillingError(ft("ui.51c008f"), { code: "auth_required" });
   }
 
   const response = await fetch(`${base}/stripe/portal`, {
@@ -87,9 +88,9 @@ export async function openSharedPremiumPortal(firebaseIdToken: string): Promise<
     body: JSON.stringify({}),
   });
   const body = await readJson(response);
-  if (!response.ok) throw getApiError(body, response, "No se pudo abrir el portal de facturacion.");
+  if (!response.ok) throw getApiError(body, response, ft("ui.cc5053a"));
   if (!isHostedStripeUrl(body.url, "billing.stripe.com")) {
-    throw new SharedBillingError("La URL del portal de facturacion no es valida.", { code: "portal_url_invalid" });
+    throw new SharedBillingError(ft("ui.bb4d4c1"), { code: "portal_url_invalid" });
   }
   return { url: body.url };
 }

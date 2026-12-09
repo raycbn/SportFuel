@@ -9,6 +9,7 @@ import type {
   PlannerInput,
   ShoppingItem,
 } from "../models/types";
+import { ft } from "@/i18n";
 
 function preferredProducts(preference: FuelPreference): CatalogProduct[] {
   return CATALOG.filter((item) => {
@@ -30,7 +31,7 @@ export function matchPantry(
   const selected = (input.availableFoodIds ?? []).map(getProduct).filter((item): item is CatalogProduct => Boolean(item));
 
   if (selected.length === 0) {
-    return { used: [], missing: ["Aún no has indicado qué tienes en casa."], coveragePercent: 0 };
+    return { used: [], missing: [ft("eng.cf9ac6a")], coveragePercent: 0 };
   }
 
   const used: PantryMatch[] = [];
@@ -72,9 +73,9 @@ export function matchPantry(
   }
 
   const missing: string[] = [];
-  if (cho < targetCho * 0.8) missing.push("Más fuentes de carbohidratos (fruta, pan, gel o bebida).");
-  if (fluid < targetFluid * 0.7) missing.push("Más líquido (agua o isotónico).");
-  if (input.durationMinutes >= 90 && sodium < 200) missing.push("Algo de sodio (isotónico, pan o electrolitos) si la sesión es larga o calurosa.");
+  if (cho < targetCho * 0.8) missing.push(ft("eng.9b210bd"));
+  if (fluid < targetFluid * 0.7) missing.push(ft("eng.82f8699"));
+  if (input.durationMinutes >= 90 && sodium < 200) missing.push(ft("eng.df8ad54"));
 
   const coverage = Math.round(Math.min(100, ((Math.min(cho, targetCho) / Math.max(targetCho, 1)) * 0.6 + (Math.min(fluid, targetFluid) / Math.max(targetFluid, 1)) * 0.4) * 100));
 
@@ -104,7 +105,7 @@ export function buildShoppingList(
       category: pick.category === "gels" || pick.category === "bars" ? "supplement" : "food",
       quantityLabel: `${servings} × ${pick.servingLabel}`,
       optional: false,
-      notes: "Cantidad orientativa para cubrir el objetivo de carbohidratos. Ningún producto concreto es obligatorio.",
+      notes: ft("eng.3281d05"),
     });
   }
 
@@ -114,7 +115,7 @@ export function buildShoppingList(
       category: "food",
       quantityLabel: `2–4 × ${food[1].servingLabel}`,
       optional: true,
-      notes: "Alternativa o complemento para no depender de un solo alimento.",
+      notes: ft("eng.36bf722"),
     });
   }
 
@@ -137,7 +138,7 @@ export function buildShoppingList(
         category: "drink",
         quantityLabel: `${Math.max(1, Math.round(hours))} × ${iso.servingLabel}`,
         optional: true,
-        notes: "Opción, no requisito. Puedes sustituir por agua + comida + algo de sal.",
+        notes: ft("eng.62432d6"),
       });
     }
   }
@@ -148,7 +149,7 @@ export function buildShoppingList(
       category: "supplement",
       quantityLabel: `${Math.max(1, Math.round(hours))} ración`,
       optional: true,
-      notes: "Solo si no cubres sodio con comida o isotónico. No es una megadosis.",
+      notes: ft("eng.0573ecf"),
     });
   }
 
@@ -166,9 +167,9 @@ export function estimateOutingCost(input: PlannerInput, carbohydrate: Carbohydra
     midEur: Math.round(mid * 10) / 10,
     sportEur: Math.round(sport * 10) / 10,
     assumptions: [
-      "Precios de ejemplo editables en el catálogo local (sin API de precios).",
-      "Económica ≈ comida real; intermedia ≈ mezcla; deportiva ≈ geles/isotónicos de ejemplo.",
+      ft("eng.2d0e59f"),
+      ft("eng.0e5df85"),
     ],
-    disclaimer: "No es un precio de mercado en tiempo real ni una recomendación de marca. Ningún producto es obligatorio.",
+    disclaimer: ft("eng.5ce6fa6"),
   };
 }

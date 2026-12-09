@@ -1,4 +1,5 @@
 import type { CarbohydrateTarget, HydrationTarget, PlannerInput } from "../models/types";
+import { ft } from "@/i18n";
 
 export interface CompetitionEvent {
   minute: number;
@@ -26,8 +27,8 @@ const META = {
   reviewedAt: "2026-09-03",
   evidenceSources: ["thomas-2016-acsm", "burke-2011-ioc-cho", "jeukendrup-2011"],
   limitations: [
-    "Es una estructura práctica, no una prescripción clínica.",
-    "Las cantidades son orientativas y dependen de tolerancia individual.",
+    ft("eng.d259615"),
+    ft("eng.39a9884"),
   ],
 };
 
@@ -42,28 +43,28 @@ function preStartEvents(input: PlannerInput, carbohydrate: CarbohydrateTarget, h
 
   events.push({
     minute: Math.max(0, input.durationMinutes - 120),
-    label: "Comida principal",
+    label: ft("eng.1049e5f"),
     carbohydrateGrams: mealGrams,
     fluidMl: mealFluid,
-    items: ["Alimentos familiares ricos en carbohidratos.", "Evita probar alimentos nuevos."],
-    note: "2–3 h antes, según tolerancia.",
+    items: [ft("eng.e751ef4"), ft("eng.6213ac5")],
+    note: ft("eng.add612f"),
   });
 
   if (input.durationMinutes >= 60) {
     const snackGrams = roundToStep(carbohydrate.gramsPerHourTypical * 0.4, 5);
     events.push({
       minute: Math.max(0, input.durationMinutes - 45),
-      label: "Snack de precaución",
+      label: ft("eng.3ea361b"),
       carbohydrateGrams: snackGrams,
-      items: ["Algo ligero si aún quedan >60 min.", "Fruta, pan o gel según lo que toleres."],
+      items: [ft("eng.20ce940"), ft("eng.b8d0311")],
     });
   }
 
   events.push({
     minute: Math.max(0, input.durationMinutes - 15),
-    label: "Preparación final",
+    label: ft("eng.7ce56e8"),
     fluidMl: roundToStep(hydration.mlPerHourTypical * 0.25, 50),
-    items: ["Bidón/ botella preparados.", "Último repaso de avituallamientos."],
+    items: [ft("eng.1c59225"), ft("eng.4b85064")],
   });
 
   return events;
@@ -78,8 +79,8 @@ function duringEvents(input: PlannerInput, carbohydrate: CarbohydrateTarget, hyd
 
   events.push({
     minute: 0,
-    label: "Salida",
-    items: ["Empieza hidratado.", "Primer bidón listo."],
+    label: ft("eng.lbl.start"),
+    items: [ft("eng.f3ceac1"), ft("eng.0349f40")],
   });
 
   for (let minute = step; minute < input.durationMinutes - 15; minute += step) {
@@ -90,7 +91,7 @@ function duringEvents(input: PlannerInput, carbohydrate: CarbohydrateTarget, hyd
     if (sodiumPerEvent > 0 && input.temperatureC >= 22) items.push(`~${sodiumPerEvent} mg de sodio.`);
     events.push({
       minute,
-      label: `Punto de control`,
+      label: ft("eng.checkpoint"),
       carbohydrateGrams: choPerEvent,
       fluidMl: fluidPerEvent,
       sodiumMg: sodiumPerEvent > 0 ? sodiumPerEvent : undefined,
@@ -105,14 +106,14 @@ function finishEvents(input: PlannerInput): CompetitionEvent[] {
   return [
     {
       minute: input.durationMinutes,
-      label: "Meta inmediata",
-      items: ["Bebe según sed.", "Si hay calor, repone sodio con comida/bebida habitual."],
+      label: ft("eng.13493e3"),
+      items: [ft("eng.389e930"), ft("eng.ce62c93")],
     },
     {
       minute: Math.min(input.durationMinutes + 15, input.durationMinutes + 30),
-      label: "Primera toma post-meta",
+      label: ft("eng.2ad27eb"),
       carbohydrateGrams: roundToStep(1.2 * 75, 5),
-      items: ["Carbohidratos + proteína si la hay disponible.", "No esperes a llegar a casa si la sesión ha sido larga."],
+      items: [ft("eng.4e8cb18"), ft("eng.5171a13")],
     },
   ];
 }
@@ -124,21 +125,21 @@ function recoveryEvents(carbohydrate: CarbohydrateTarget, hydration: HydrationTa
   return [
     {
       minute: 0,
-      label: "Ventana práctica de recuperación",
+      label: ft("eng.120c311"),
       carbohydrateGrams: recoveryCarbs,
       fluidMl: recoveryFluid,
       items: [
-        "Comida/carbohidratos en las siguientes horas.",
-        "Proteína dentro de la comida habitual.",
-        "Agua y electrolitos según sed.",
+        ft("eng.b5bb08e"),
+        ft("eng.73e8b15"),
+        ft("eng.772b951"),
       ],
     },
     {
       minute: 120,
-      label: "Comida principal post-esfuerzo",
+      label: ft("eng.0ce309d"),
       carbohydrateGrams: roundToStep(recoveryCarbs * 1.5, 5),
       fluidMl: roundToStep(recoveryFluid * 1.2, 50),
-      items: ["Comida completa rica en carbohidratos.", "Proteína y vegetales."],
+      items: [ft("eng.8a43b9a"), ft("eng.6a2cba4")],
     },
   ];
 }
@@ -146,13 +147,13 @@ function recoveryEvents(carbohydrate: CarbohydrateTarget, hydration: HydrationTa
 function emergencyStrategy(input: PlannerInput): string[] {
   const items: string[] = [];
   if (input.durationMinutes >= 120) {
-    items.push("Si te retrasas, prioriza líquido + carbohidratos antes que la timing perfecta.");
+    items.push(ft("eng.50f8985"));
   }
-  items.push("Lleva siempre un bidón extra de reserva.");
-  items.push("Si el estómago falla, reduce la cantidad y aumenta la frecuencia.");
-  items.push("No fuerces una ingesta que no toleras: la consistencia del día importa más que una toma puntual.");
+  items.push(ft("eng.7213b31"));
+  items.push(ft("eng.a21949d"));
+  items.push(ft("eng.bd1b4c9"));
   if (input.temperatureC >= 28) {
-    items.push("En calor, prioriza hidratación y sodio antes que carbohidratos extra.");
+    items.push(ft("eng.99e303f"));
   }
   return items;
 }
@@ -166,10 +167,10 @@ export function calculateCompetition(input: PlannerInput, carbohydrate: Carbohyd
 
   const summary =
     input.durationMinutes < 60
-      ? "Sesión corta: prioriza empezar hidratado y tener un snack de reserva."
+      ? ft("eng.2f13959")
       : input.durationMinutes < 180
-        ? "Sesión media: timing regular de tomas, bidón preparado y snack de precaución."
-        : "Sesión larga: timing estricto, reservas extra y tolerancia digestiva probada previamente.";
+        ? ft("eng.05c23d9")
+        : ft("eng.b49b527");
 
   return {
     summary,

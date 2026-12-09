@@ -13,16 +13,20 @@ import { track } from "@/lib/analytics";
 import { getFirebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
 import { useFuelAuth } from "@/contexts/AuthContext";
 import { buildSharedAccountSignInPath } from "@/lib/shared-account";
+import { ft, useFt } from "@/i18n";
 
 export function LoginPage() {
+  useFt();
   return <AuthForm mode="login" />;
 }
 
 export function RegisterPage() {
+  useFt();
   return <AuthForm mode="register" />;
 }
 
 export function ForgotPasswordPage() {
+  useFt();
   const [params] = useSearchParams();
   const next = safeNextPath(params.get("next"), true);
   const [email, setEmail] = useState("");
@@ -34,15 +38,15 @@ export function ForgotPasswordPage() {
     setMessage(null);
     const auth = getFirebaseAuth();
     if (!isFirebaseConfigured() || !auth) {
-      setMessage("La recuperación de contraseña no está disponible temporalmente.");
+      setMessage(ft("ui.eff7367"));
       return;
     }
     setBusy(true);
     try {
       await sendPasswordResetEmail(auth, email.trim());
-      setMessage("Si existe una cuenta con ese email, recibirás un enlace para restablecer la contraseña.");
+      setMessage(ft("ui.ba9a3d2"));
     } catch {
-      setMessage("No se pudo enviar el enlace. Comprueba el email e inténtalo de nuevo.");
+      setMessage(ft("ui.c0db5d2"));
     } finally {
       setBusy(false);
     }
@@ -51,21 +55,21 @@ export function ForgotPasswordPage() {
   const loginParams = new URLSearchParams({ shared: "1", next });
   return (
     <div className="sf-container max-w-md py-12">
-      <Seo title="Recuperar contraseña - PedalMap Fuel" description="Restablece la contraseña de tu cuenta compartida de PedalMap." path="/forgot-password" />
-      <h1 className="font-display text-3xl">Recuperar contraseña</h1>
-      <p className="mt-3 text-ink-700">Te enviaremos un enlace al correo asociado a tu cuenta de PedalMap.</p>
+      <Seo title={ft("ui.7d3cbd7")} description={ft("ui.f568f9b")} path="/forgot-password" />
+      <h1 className="font-display text-3xl">{ft("ui.c655cfb")}</h1>
+      <p className="mt-3 text-ink-700">{ft("ui.5604624")}</p>
       <form className="sf-card mt-6 space-y-4 p-6" onSubmit={(event) => void submit(event)}>
         <label className="block text-sm">
-          Email
+          {ft("ui.84add5b")}
           <input className="mt-1 w-full rounded-2xl border px-4 py-3" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
         </label>
         {message ? <p className="text-sm text-ink-700" role="status">{message}</p> : null}
         <button className="w-full rounded-full bg-fuel-600 py-3 font-semibold text-white disabled:opacity-60" type="submit" disabled={busy}>
-          {busy ? "Enviando…" : "Enviar enlace"}
+          {busy ? ft("ui.5e91dcd") : ft("ui.6ad33b5")}
         </button>
       </form>
       <p className="mt-4 text-sm">
-        <Link to={`/login?${loginParams.toString()}`} className="text-fuel-700">Volver a iniciar sesión</Link>
+        <Link to={`/login?${loginParams.toString()}`} className="text-fuel-700">{ft("ui.1e59a9f")}</Link>
       </p>
     </div>
   );
@@ -90,20 +94,21 @@ function sharedAuthError(error: unknown, mode: "login" | "register" | "google"):
     ? String((error as { code?: unknown }).code ?? "")
     : "";
   if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-    return "El email o la contraseña no coinciden con la cuenta compartida.";
+    return ft("ui.7996890");
   }
-  if (code === "auth/email-already-in-use") return "Ya existe una cuenta con ese email. Entra con esa cuenta de PedalMap.";
-  if (code === "auth/weak-password") return "La contraseña debe tener al menos 6 caracteres.";
-  if (code === "auth/invalid-email") return "Introduce un email válido.";
-  if (code === "auth/popup-closed-by-user") return "Has cerrado la ventana de Google antes de terminar el acceso.";
-  if (code === "auth/popup-blocked") return "El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes y vuelve a intentarlo.";
-  if (code === "auth/unauthorized-domain") return "Firebase todavía no autoriza este dominio para el acceso con Google. Puedes entrar con email y contraseña o desde PedalMap.";
+  if (code === "auth/email-already-in-use") return ft("ui.15d88df");
+  if (code === "auth/weak-password") return ft("ui.58df737");
+  if (code === "auth/invalid-email") return ft("ui.40f452a");
+  if (code === "auth/popup-closed-by-user") return ft("ui.6e63629");
+  if (code === "auth/popup-blocked") return ft("ui.89c993e");
+  if (code === "auth/unauthorized-domain") return ft("ui.2931d7d");
   return mode === "register"
-    ? "No se pudo crear la cuenta compartida de PedalMap. Comprueba la configuración e inténtalo de nuevo."
-    : "No se pudo iniciar sesión en la cuenta compartida. Comprueba tus datos e inténtalo de nuevo.";
+    ? ft("ui.5798900")
+    : ft("ui.1dcf5b8");
 }
 
 function AuthForm({ mode }: { mode: "login" | "register" }) {
+  useFt();
   const navigate = useFuelNavigate();
   const { provider, logout, user, plan, entitlementLoading, entitlementError, entitlementAllowlisted, entitlementGrupetaSeat } = useFuelAuth();
   const [params] = useSearchParams();
@@ -123,18 +128,18 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
       await logout();
       navigate(returnPath, { replace: true });
     } catch {
-      setMessage("No se pudo cerrar la sesión de PedalMap. No se ha confirmado el cierre; vuelve a intentarlo.");
+      setMessage(ft("ui.6d47e48"));
       setBusy(false);
     }
   }
   async function completeSharedLogin(kind: "login" | "register" | "google") {
     if (!isFirebaseConfigured()) {
-      setMessage("No se ha configurado la autenticación compartida de PedalMap. Inténtalo más tarde.");
+      setMessage(ft("ui.6af4127"));
       return;
     }
     const auth = getFirebaseAuth();
     if (!auth) {
-      setMessage("No se pudo inicializar la autenticación compartida de PedalMap.");
+      setMessage(ft("ui.ccf2ccc"));
       return;
     }
 
@@ -159,19 +164,19 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
 
   if (provider === "pedalmap") {
     const planMessage = entitlementLoading || plan === null
-      ? "Verificando el plan de esta cuenta…"
+      ? ft("ui.9a30d31")
       : entitlementError
-        ? "No hemos podido verificar el plan. No mostraremos Premium hasta confirmar el estado."
+        ? ft("ui.08b0e36")
         : plan === "premium"
-          ? "Esta cuenta tiene Premium activo."
-          : "Esta cuenta está en el plan Free. Conectarse no activa Premium.";
+          ? ft("ui.0a81c85")
+          : ft("ui.1ee9f3b");
 
     if (sharedMode) {
       const switchAccountPath = `/login?${new URLSearchParams({ shared: "1", next }).toString()}`;
       return (
         <div className="sf-container max-w-md py-12">
-          <Seo title="Cuenta de PedalMap - Fuel" description="Comprueba qué cuenta de PedalMap está conectada." path="/login" />
-          <h1 className="font-display text-3xl">Ya hay una sesión de PedalMap</h1>
+          <Seo title={ft("ui.c896495")} description={ft("ui.1268fc1")} path="/login" />
+          <h1 className="font-display text-3xl">{ft("ui.593fc38")}</h1>
           <p className="mt-3 text-ink-700">Cuenta: {user?.email ?? "email no disponible"}</p>
         {plan === "premium" && !entitlementLoading ? (
           <p className="mt-2 text-sm text-ink-700">Origen del derecho: {entitlementAllowlisted ? "autorización Premium administrativa" : entitlementGrupetaSeat ? "plaza Premium de Grupeta" : "facturación o registro de suscripción del servidor"}.</p>
@@ -180,10 +185,10 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
         {message ? <p className="mt-3 text-sm text-red-700" role="alert">{message}</p> : null}
           <div className="mt-6 flex flex-col gap-3">
             <button type="button" className="sf-btn bg-fuel-500 text-white" disabled={entitlementLoading || plan === null || entitlementError} onClick={() => navigate(next, { replace: true })}>
-              Continuar con esta cuenta
+              {ft("ui.9453cff")}
             </button>
             <button type="button" className="sf-btn border" disabled={busy} onClick={() => void closePedalMapSession(switchAccountPath)}>
-              {busy ? "Cerrando sesión..." : "Cambiar cuenta de PedalMap"}
+              {busy ? ft("ui.3677344") : ft("ui.25c3afc")}
             </button>
           </div>
         </div>
@@ -192,11 +197,11 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
     return (
       <div className="sf-container max-w-md py-12">
         <Seo
-          title={mode === "login" ? "Sesión de PedalMap - Fuel" : "Cuenta de PedalMap - Fuel"}
-          description="Estás conectado a una cuenta de PedalMap; el plan se verifica por separado."
+          title={mode === "login" ? ft("ui.9c6fa12") : ft("ui.c896495")}
+          description={ft("ui.f0d64f4")}
           path={mode === "login" ? "/login" : "/register"}
         />
-        <h1 className="font-display text-3xl">Cuenta de PedalMap conectada</h1>
+        <h1 className="font-display text-3xl">{ft("ui.8b58f90")}</h1>
         <p className="mt-3 text-ink-700">Cuenta: {user?.email ?? "email no disponible"}</p>
         {plan === "premium" && !entitlementLoading ? (
           <p className="mt-2 text-sm text-ink-700">Origen del derecho: {entitlementAllowlisted ? "autorización Premium administrativa" : entitlementGrupetaSeat ? "plaza Premium de Grupeta" : "facturación o registro de suscripción del servidor"}.</p>
@@ -205,10 +210,10 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
         {message ? <p className="mt-3 text-sm text-red-700" role="alert">{message}</p> : null}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Link to="/planner" className="sf-btn bg-fuel-500 text-center text-white hover:bg-fuel-400">
-            Ir al planificador
+            {ft("ui.81b0073")}
           </Link>
           <button type="button" className="sf-btn border" disabled={busy} onClick={() => void closePedalMapSession("/login")}>
-            {busy ? "Cerrando sesión..." : "Cerrar sesión en PedalMap"}
+            {busy ? ft("ui.3677344") : ft("ui.13386b9")}
           </button>
         </div>
       </div>
@@ -222,23 +227,23 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
   return (
     <div className="sf-container max-w-md py-12">
       <Seo
-        title={sharedMode ? "Cuenta compartida - PedalMap Fuel" : mode === "login" ? "Entrar - PedalMap Fuel" : "Crear cuenta - PedalMap Fuel"}
-        description={sharedMode ? "Accede con la cuenta compartida de PedalMap." : "Registro opcional para guardar planes. El calculador funciona sin cuenta."}
+        title={sharedMode ? ft("ui.e978d56") : mode === "login" ? ft("ui.4580958") : ft("ui.567008f")}
+        description={sharedMode ? ft("ui.34cf70c") : ft("ui.c82308e")}
         path={mode === "login" ? "/login" : "/register"}
       />
       <h1 className="font-display text-3xl">
-        {sharedMode ? "Conectar cuenta de PedalMap" : mode === "login" ? "Entrar" : "Crear cuenta"}
+        {sharedMode ? ft("ui.fb0dfda") : mode === "login" ? ft("ui.7573ba8") : ft("ui.11bd804")}
       </h1>
       <p className="mt-3 text-ink-700">
         {sharedMode
-          ? "Usa los mismos datos con los que entras en PedalMap. Tu plan se comparte entre PedalMap y Fuel; no se crea una suscripción aparte."
-          : "Guest-first: puedes calcular sin registrarte. La cuenta local guarda historial y preferencias en este dispositivo."}
+          ? ft("ui.705741b")
+          : ft("ui.c2e5d0c")}
       </p>
       {!sharedMode ? (
         <p className="mt-3 text-sm text-ink-700">
           ¿Quieres comprobar el Premium de tu cuenta de PedalMap?{" "}
           <Link to={buildSharedAccountSignInPath("year")} className="font-semibold text-fuel-700 underline underline-offset-2">
-            Conectar cuenta de PedalMap
+            {ft("ui.fb0dfda")}
           </Link>
         </p>
       ) : null}
@@ -250,16 +255,16 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
         }}
       >
         <label className="block text-sm">
-          Email
+          {ft("ui.84add5b")}
           <input className="mt-1 w-full rounded-2xl border px-4 py-3" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </label>
         <label className="block text-sm">
-          Contraseña
+          {ft("ui.5a6d1c6")}
           <input className="mt-1 w-full rounded-2xl border px-4 py-3" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={sharedMode ? 6 : undefined} value={password} onChange={(e) => setPassword(e.target.value)} required />
         </label>
         {message ? <p className="text-sm text-red-700" role="alert">{message}</p> : null}
         <button className="w-full rounded-full bg-fuel-600 py-3 font-semibold text-white disabled:opacity-60" type="submit" disabled={busy}>
-          {busy ? "Conectando…" : sharedMode ? mode === "login" ? "Entrar con mi cuenta PedalMap" : "Crear cuenta de PedalMap" : mode === "login" ? "Entrar" : "Crear cuenta gratis"}
+          {busy ? ft("ui.dc8abc3") : sharedMode ? mode === "login" ? ft("ui.eac2d1b") : ft("ui.adfd76f") : mode === "login" ? ft("ui.7573ba8") : ft("ui.431a912")}
         </button>
         {sharedMode ? (
           <button
@@ -268,7 +273,7 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
             disabled={busy}
             onClick={() => void completeSharedLogin("google")}
           >
-            {busy ? "Conectando…" : "Continuar con Google"}
+            {busy ? ft("ui.dc8abc3") : ft("ui.4943a6f")}
           </button>
         ) : (
           <button
@@ -277,25 +282,25 @@ function AuthForm({ mode }: { mode: "login" | "register" }) {
             disabled={busy}
             onClick={() => void completeSharedLogin("google")}
           >
-            {busy ? "Conectando…" : "Continuar con Google (cuenta PedalMap)"}
+            {busy ? ft("ui.dc8abc3") : ft("ui.e00d1ce")}
           </button>
         )}
       </form>
       {mode === "login" ? (
-        <p className="mt-4 text-sm"><Link to={`/forgot-password?${new URLSearchParams({ next }).toString()}`} className="text-fuel-700">¿Has olvidado tu contraseña?</Link></p>
+        <p className="mt-4 text-sm"><Link to={`/forgot-password?${new URLSearchParams({ next }).toString()}`} className="text-fuel-700">{ft("ui.0a6a3d9")}</Link></p>
       ) : null}
       <p className="mt-4 text-sm">
         {mode === "login" ? (
           <Link to={sharedMode ? registerLink : "/register"} className="text-fuel-700">
-            {sharedMode ? "Crear una cuenta compartida nueva" : "Crear cuenta"}
+            {sharedMode ? ft("ui.30a377d") : ft("ui.11bd804")}
           </Link>
         ) : (
           <Link to={sharedMode ? loginLink : "/login"} className="text-fuel-700">
-            Ya tengo cuenta
+            {ft("ui.1c9557a")}
           </Link>
         )}
       </p>
-      {sharedMode ? <p className="mt-4 text-xs text-ink-700">Si ya tienes cuenta, no te registres de nuevo: inicia sesión con el mismo método que usas en PedalMap.</p> : null}
+      {sharedMode ? <p className="mt-4 text-xs text-ink-700">{ft("ui.bddb4cc")}</p> : null}
     </div>
   );
 }

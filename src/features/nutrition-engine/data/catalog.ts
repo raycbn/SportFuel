@@ -1,6 +1,8 @@
 import type { AffiliateOffer, CatalogProduct } from "../models/types";
+import { ft } from "@/i18n";
+import type { FuelMessageKey } from "@/i18n/messages/es";
 
-export const CATALOG: CatalogProduct[] = [
+const RAW_CATALOG: CatalogProduct[] = [
   { id: "banana", name: "Plátano", category: "real-food", carbohydrateG: 27, fluidMl: 0, sodiumMg: 1, servingLabel: "1 mediano", preference: "real-food", examplePriceEur: 0.3, costTier: "economy" },
   { id: "dates", name: "Dátiles", category: "real-food", carbohydrateG: 18, fluidMl: 0, sodiumMg: 1, servingLabel: "3 unidades", preference: "real-food", examplePriceEur: 0.4, costTier: "economy" },
   { id: "bread", name: "Pan", category: "real-food", carbohydrateG: 15, fluidMl: 0, sodiumMg: 140, servingLabel: "1 rebanada", preference: "real-food", examplePriceEur: 0.15, costTier: "economy" },
@@ -16,6 +18,14 @@ export const CATALOG: CatalogProduct[] = [
   { id: "electrolytes", name: "Electrolitos (tableta/sobre)", category: "electrolytes", carbohydrateG: 2, fluidMl: 0, sodiumMg: 300, servingLabel: "1 ración", preference: "sports-products", examplePriceEur: 0.8, costTier: "mid" },
   { id: "bottle", name: "Bidón 500–750 ml", category: "bottles", carbohydrateG: 0, fluidMl: 0, sodiumMg: 0, servingLabel: "1 bidón", preference: "any", examplePriceEur: 6, costTier: "mid", notes: "Material reutilizable; no es un alimento." },
 ];
+
+/** Nombre y ración en el idioma activo (el catálogo base está en español). */
+export const CATALOG: CatalogProduct[] = RAW_CATALOG.map((item) =>
+  Object.defineProperties({ ...item }, {
+    name: { enumerable: true, get: () => ft(`cat.${item.id}.name` as FuelMessageKey) },
+    servingLabel: { enumerable: true, get: () => ft(`cat.${item.id}.serving` as FuelMessageKey) },
+  }),
+);
 
 export const AFFILIATE_OFFERS: AffiliateOffer[] = [
   { id: "aff-gel-amazon", productId: "gel", provider: "amazon", region: "es", enabled: false },

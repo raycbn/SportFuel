@@ -1,5 +1,6 @@
 import { ALL_SPORTS, MVP_SPORTS, type PlannerInput, type ValidationIssue } from "../models/types";
 import { INPUT_LIMITS } from "../rules/limits";
+import { ft } from "@/i18n";
 
 function outOfRange(
   field: string,
@@ -9,13 +10,13 @@ function outOfRange(
   label: string,
 ): ValidationIssue | null {
   if (value === undefined || Number.isNaN(value)) {
-    return { field, code: "required", message: `Indica ${label}.` };
+    return { field, code: "required", message: ft("eng.v.required", { label }) };
   }
   if (value < min || value > max) {
     return {
       field,
       code: "range",
-      message: `${label} debe estar entre ${min} y ${max}.`,
+      message: ft("eng.v.range", { label, min, max }),
     };
   }
   return null;
@@ -25,13 +26,13 @@ export function validatePlannerInput(input: Partial<PlannerInput>): ValidationIs
   const issues: ValidationIssue[] = [];
 
   if (!input.sport || !ALL_SPORTS.includes(input.sport)) {
-    issues.push({ field: "sport", code: "required", message: "Elige un deporte." });
+    issues.push({ field: "sport", code: "required", message: ft("eng.f9e4952") });
   } else if (!MVP_SPORTS.includes(input.sport as (typeof MVP_SPORTS)[number]) && input.sport) {
     if (!["hiking", "triathlon", "football"].includes(input.sport)) {
       issues.push({
         field: "sport",
         code: "not-ready",
-        message: "Este deporte está preparado en la arquitectura, pero aún no tiene reglas de cálculo propias.",
+        message: ft("eng.e904e17"),
       });
     }
   }
@@ -41,7 +42,7 @@ export function validatePlannerInput(input: Partial<PlannerInput>): ValidationIs
     input.durationMinutes,
     INPUT_LIMITS.durationMinutes.min,
     INPUT_LIMITS.durationMinutes.max,
-    "la duración (minutos)",
+    ft("eng.8c493dd"),
   );
   if (duration) issues.push(duration);
 
@@ -50,7 +51,7 @@ export function validatePlannerInput(input: Partial<PlannerInput>): ValidationIs
     input.bodyMassKg,
     INPUT_LIMITS.bodyMassKg.min,
     INPUT_LIMITS.bodyMassKg.max,
-    "el peso (kg)",
+    ft("eng.7dc5b29"),
   );
   if (mass) issues.push(mass);
 
@@ -59,7 +60,7 @@ export function validatePlannerInput(input: Partial<PlannerInput>): ValidationIs
     input.temperatureC,
     INPUT_LIMITS.temperatureC.min,
     INPUT_LIMITS.temperatureC.max,
-    "la temperatura (°C)",
+    ft("eng.73192e8"),
   );
   if (temp) issues.push(temp);
 
@@ -69,7 +70,7 @@ export function validatePlannerInput(input: Partial<PlannerInput>): ValidationIs
       input.distanceKm,
       INPUT_LIMITS.distanceKm.min,
       INPUT_LIMITS.distanceKm.max,
-      "la distancia (km)",
+      ft("eng.14672d4"),
     );
     if (distance) issues.push(distance);
   }
@@ -80,7 +81,7 @@ export function validatePlannerInput(input: Partial<PlannerInput>): ValidationIs
       input.elevationGainM,
       INPUT_LIMITS.elevationGainM.min,
       INPUT_LIMITS.elevationGainM.max,
-      "el desnivel (m)",
+      ft("eng.a990be3"),
     );
     if (elevation) issues.push(elevation);
   }
@@ -91,13 +92,13 @@ export function validatePlannerInput(input: Partial<PlannerInput>): ValidationIs
       input.sweatRateLPerHour,
       INPUT_LIMITS.sweatRateLPerHour.min,
       INPUT_LIMITS.sweatRateLPerHour.max,
-      "la tasa de sudoración (L/h)",
+      ft("eng.e7f784d"),
     );
     if (sweat) issues.push(sweat);
   }
 
   if (input.intensity && !["easy", "moderate", "hard"].includes(input.intensity)) {
-    issues.push({ field: "intensity", code: "invalid", message: "Intensidad no válida." });
+    issues.push({ field: "intensity", code: "invalid", message: ft("eng.3a3f3aa") });
   }
 
   return issues;

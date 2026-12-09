@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useFuelAuth } from "@/contexts/AuthContext";
 import { useBasePath } from "@/components/FuelLink";
+import { ft } from "@/i18n";
 
 /** Requires a non-anonymous shared Firebase account in both standalone and embedded Fuel. */
 export function RequireFuelAuth({ children }: { children: ReactNode }) {
@@ -12,7 +13,7 @@ export function RequireFuelAuth({ children }: { children: ReactNode }) {
   if (loading) {
     return (
       <main className="sf-container flex min-h-[60vh] items-center justify-center py-12">
-        <p role="status">Comprobando sesión…</p>
+        <p role="status">{ft("ui.92cb854")}</p>
       </main>
     );
   }

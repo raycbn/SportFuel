@@ -8,14 +8,17 @@ import { formatDuration, GOAL_LABELS, INTENSITY_LABELS, PREFERENCE_LABELS, SPORT
 import { countPlans, getEffectiveMaxSavedRoutes, savePlan } from "@/lib/plans-store";
 import { type RouteSummary } from "@/lib/pedalmap-integration";
 import { DisclaimerBanner } from "./DisclaimerBanner";
+import { FUEL_INTL_TAG, getFuelLocale } from "@/i18n";
+import { ft, useFt } from "@/i18n";
 
-const SPORT_CALLOUTS: Partial<Record<SportId, string>> = {
-  hiking: "Senderismo: prioriza comida real y un ritmo de ingesta más holgado. El desnivel es contexto, no gramos extra.",
-  triathlon: "Triatlón: no hay un split T1/T2 inventado. El g/h es del tiempo total; come sobre todo en bici.",
-  football: "Fútbol: partido intermitente. Hidratación al borde y en el descanso, no un protocolo de ultra.",
+const SPORT_CALLOUTS: Partial<Record<SportId, "ui.callout.hiking" | "ui.callout.triathlon" | "ui.callout.football">> = {
+  hiking: "ui.callout.hiking",
+  triathlon: "ui.callout.triathlon",
+  football: "ui.callout.football",
 };
 
 export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: NutritionPlan; onNeedAuth: () => void; routeSummary?: RouteSummary | null }) {
+  useFt();
   const [openFull, setOpenFull] = useState(false);
   const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -33,7 +36,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
   if (!plan.calculatorReady) {
     return (
       <section className="sf-card space-y-4 p-6">
-        <h2 className="font-display text-2xl">No podemos personalizar este plan</h2>
+        <h2 className="font-display text-2xl">{ft("ui.5c6a2c7")}</h2>
         <p>{plan.blockedReason}</p>
         <DisclaimerBanner />
       </section>
@@ -41,7 +44,8 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
   }
 
   const shareUrl = `/plan/${plan.shareSlug}?p=${encodeURIComponent(encodePublicPlan(plan))}`;
-  const sportCallout = SPORT_CALLOUTS[plan.sport];
+  const sportCalloutKey = SPORT_CALLOUTS[plan.sport];
+  const sportCallout = sportCalloutKey ? ft(sportCalloutKey) : null;
   const email = authUser?.email || getSessionEmail();
   const limit = getEffectiveMaxSavedRoutes(null, authPlan);
   const savedCount = email ? countPlans(email) : 0;
@@ -52,14 +56,14 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
       {routeSummary ? (
         <section className="sf-card overflow-hidden">
           <div className="bg-ink-900 px-5 py-6 text-white sm:px-8">
-            <p className="text-xs uppercase tracking-[0.2em] text-fuel-300">Tu salida</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-fuel-300">{ft("ui.39a2d4c")}</p>
             <h2 className="mt-2 font-display text-3xl">
               {SPORT_LABELS[plan.sport]} · {formatDuration(routeSummary.durationMinutes ?? plan.durationMinutes)}
             </h2>
             <p className="mt-2 text-white/70">
-              {routeSummary.distanceKm !== undefined && `${routeSummary.distanceKm.toLocaleString("es-ES")} km · `}
-              {routeSummary.elevationGainM !== undefined && `+${routeSummary.elevationGainM.toLocaleString("es-ES")} m · `}
-              Intensidad {INTENSITY_LABELS[plan.intensity].toLowerCase()} · {routeSummary.temperatureC ?? plan.temperatureC} °C · {GOAL_LABELS[plan.goal]} ·{" "}
+              {routeSummary.distanceKm !== undefined && `${routeSummary.distanceKm.toLocaleString(FUEL_INTL_TAG[getFuelLocale()])} km · `}
+              {routeSummary.elevationGainM !== undefined && `+${routeSummary.elevationGainM.toLocaleString(FUEL_INTL_TAG[getFuelLocale()])} m · `}
+              {ft("ui.res.intensity", { v: INTENSITY_LABELS[plan.intensity].toLowerCase() })} · {routeSummary.temperatureC ?? plan.temperatureC} °C · {GOAL_LABELS[plan.goal]} ·{" "}
               {PREFERENCE_LABELS[plan.fuelPreference]}
             </p>
           </div>
@@ -67,12 +71,12 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
       ) : (
         <section className="sf-card overflow-hidden">
           <div className="bg-ink-900 px-5 py-6 text-white sm:px-8">
-            <p className="text-xs uppercase tracking-[0.2em] text-fuel-300">Tu plan</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-fuel-300">{ft("ui.c101ee8")}</p>
             <h2 className="mt-2 font-display text-3xl">
               {SPORT_LABELS[plan.sport]} · {formatDuration(plan.durationMinutes)}
             </h2>
             <p className="mt-2 text-white/70">
-              Intensidad {INTENSITY_LABELS[plan.intensity].toLowerCase()} · {plan.temperatureC} °C · {GOAL_LABELS[plan.goal]} ·{" "}
+              {ft("ui.res.intensity", { v: INTENSITY_LABELS[plan.intensity].toLowerCase() })} · {plan.temperatureC} °C · {GOAL_LABELS[plan.goal]} ·{" "}
               {PREFERENCE_LABELS[plan.fuelPreference]}
             </p>
           </div>
@@ -81,9 +85,9 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
 
       <section className="sf-card overflow-hidden">
         <div className="grid gap-4 p-5 sm:grid-cols-3 sm:p-8">
-          <Metric label="Carbohidratos objetivo" value={plan.summary.carbohydratePerHourLabel} />
-          <Metric label="Hidratación orientativa" value={plan.summary.hydrationPerHourLabel} />
-          <Metric label="Electrolitos" value={plan.summary.electrolyteLabel} />
+          <Metric label={ft("ui.a9d96a9")} value={plan.summary.carbohydratePerHourLabel} />
+          <Metric label={ft("ui.fc81fca")} value={plan.summary.hydrationPerHourLabel} />
+          <Metric label={ft("ui.e9ba564")} value={plan.summary.electrolyteLabel} />
         </div>
         <div className="space-y-3 px-5 pb-4 sm:px-8">
           <p className="text-sm leading-relaxed text-ink-700">{plan.during.strategySummary}</p>
@@ -91,7 +95,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
         </div>
         <div className="flex flex-col gap-3 px-5 pb-6 sm:flex-row sm:px-8">
           <button type="button" className="sf-btn w-full bg-fuel-600 text-white sm:w-auto" onClick={() => setOpenFull(true)}>
-            Ver plan completo
+            {ft("ui.9549b7e")}
           </button>
           <button
             type="button"
@@ -109,21 +113,21 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
               track("plan_saved", { sport: plan.sport });
             }}
           >
-            {saved ? "Plan guardado" : atLimit ? "Límite de planes alcanzado" : "Guarda este plan gratis"}
+            {saved ? ft("ui.res.saved") : atLimit ? ft("ui.res.atLimit") : ft("ui.res.save")}
           </button>
           <Link
             to={shareUrl}
             className="sf-btn w-full border border-ink-900/10 sm:w-auto"
             onClick={() => track("plan_shared", { sport: plan.sport })}
           >
-            Compartir
+            {ft("ui.a1193c7")}
           </Link>
         </div>
         {atLimit ? (
           <p className="px-5 pb-2 text-sm text-ink-700 sm:px-8">
-            Has alcanzado el límite de {limit} planes guardados en modo Free.{" "}
+            {ft("ui.res.limit", { n: limit })}{" "}
             <Link className="text-fuel-700 underline" to="/premium">
-              Hazte Premium para guardar planes ilimitados
+              {ft("ui.ccb3857")}
             </Link>
             .
           </p>
@@ -132,11 +136,11 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
 
       {plan.competitionStrategy && isPremium ? (
         <section className="sf-card space-y-3 border-2 border-fuel-500/20 bg-fuel-50/40 p-6">
-          <h3 className="font-display text-xl">Día de competición</h3>
+          <h3 className="font-display text-xl">{ft("ui.f5183f8")}</h3>
           <p className="text-sm text-ink-700">{plan.competitionStrategy.summary}</p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <h4 className="font-semibold">Pre-salida</h4>
+              <h4 className="font-semibold">{ft("ui.75ca355")}</h4>
               <ul className="mt-2 space-y-2">
                 {plan.competitionStrategy.preStart.map((event: CompetitionEvent) => (
                   <li key={event.minute} className="text-sm">
@@ -153,14 +157,14 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold">Durante</h4>
+              <h4 className="font-semibold">{ft("ui.99bbf17")}</h4>
               <ul className="mt-2 space-y-2">
                 {plan.competitionStrategy.during.map((event: CompetitionEvent) => (
                   <li key={event.minute} className="text-sm">
                     <span className="font-medium">{event.label}</span>
                     {event.carbohydrateGrams ? <span> · {event.carbohydrateGrams} g CHO</span> : null}
                     {event.fluidMl ? <span> · {event.fluidMl} ml</span> : null}
-                    {event.sodiumMg ? <span> · {event.sodiumMg} mg sodio</span> : null}
+                    {event.sodiumMg ? <span> · {ft("ui.res.sodiumMg", { n: event.sodiumMg })}</span> : null}
                     <ul className="list-disc pl-5 text-ink-700">
                       {event.items.map((item: string, idx: number) => (
                         <li key={idx}>{item}</li>
@@ -173,7 +177,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <h4 className="font-semibold">Meta y primeros minutos</h4>
+              <h4 className="font-semibold">{ft("ui.28ebf2e")}</h4>
               <ul className="mt-2 space-y-2">
                 {plan.competitionStrategy.finish.map((event: CompetitionEvent) => (
                   <li key={event.minute} className="text-sm">
@@ -190,7 +194,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold">Recuperación</h4>
+              <h4 className="font-semibold">{ft("ui.c7bf84b")}</h4>
               <ul className="mt-2 space-y-2">
                 {plan.competitionStrategy.recovery.map((event: CompetitionEvent) => (
                   <li key={event.minute} className="text-sm">
@@ -208,7 +212,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
             </div>
           </div>
           <div>
-            <h4 className="font-semibold">Estrategia de emergencia</h4>
+            <h4 className="font-semibold">{ft("ui.c749337")}</h4>
             <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">
               {plan.competitionStrategy.emergency.map((item: string, idx: number) => (
                 <li key={idx}>{item}</li>
@@ -220,23 +224,23 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
 
       {plan.competitionStrategy && !isPremium ? (
         <section className="sf-card space-y-3 border-2 border-fuel-500/20 bg-fuel-50/40 p-6">
-          <h3 className="font-display text-xl">Modo competición</h3>
+          <h3 className="font-display text-xl">{ft("ui.658dbd1")}</h3>
           <p className="text-sm text-ink-700">
-            El timeline estructurado de competición, con estrategia antes, durante y después, está disponible en Premium.
+            {ft("ui.42b4970")}
           </p>
           <p className="text-sm text-fuel-700">
-            <Link className="underline" to="/premium">Ver planes Premium</Link>.
+            <Link className="underline" to="/premium">{ft("ui.33d5b6a")}</Link>.
           </p>
         </section>
       ) : null}
 
       {plan.digestiveAdaptation && isPremium ? (
         <section className="sf-card space-y-3 border-2 border-fuel-500/20 bg-fuel-50/40 p-6">
-          <h3 className="font-display text-xl">Adaptación digestiva</h3>
+          <h3 className="font-display text-xl">{ft("ui.0c787fc")}</h3>
           <p className="text-sm text-ink-700">{plan.digestiveAdaptation.summary}</p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <h4 className="font-semibold">Timing</h4>
+              <h4 className="font-semibold">{ft("ui.098024d")}</h4>
               <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">
                 {plan.digestiveAdaptation.timingGuidance.map((item, idx) => (
                   <li key={idx}>{item}</li>
@@ -244,7 +248,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold">Alimentos</h4>
+              <h4 className="font-semibold">{ft("ui.ba89d3a")}</h4>
               <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">
                 {plan.digestiveAdaptation.foodGuidance.map((item, idx) => (
                   <li key={idx}>{item}</li>
@@ -258,14 +262,14 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
 
       {plan.digestiveAdaptation && !isPremium ? (
         <section className="sf-card space-y-3 border-2 border-fuel-500/20 bg-fuel-50/40 p-6">
-          <h3 className="font-display text-xl">Adaptación digestiva</h3>
+          <h3 className="font-display text-xl">{ft("ui.0c787fc")}</h3>
           <p className="text-sm text-ink-700">
-            Tu plan ya tiene en cuenta tu tolerancia digestiva en el cálculo de carbohidratos. La adaptación avanzada con timing y alimentos específicos está disponible para usuarios Premium.
+            {ft("ui.01880d0")}
           </p>
           <p className="text-sm text-fuel-700">
-            ¿Quieres acceder a la adaptación digestiva avanzada?{" "}
+            {ft("ui.res.wantDigestive")}{" "}
             <Link className="underline" to="/premium">
-              Ver planes Premium
+              {ft("ui.33d5b6a")}
             </Link>
             .
           </p>
@@ -274,15 +278,15 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
 
       {plan.caffeineStrategy?.active && isPremium ? (
         <section className="sf-card space-y-3 border-2 border-fuel-500/20 bg-fuel-50/40 p-6">
-          <h3 className="font-display text-xl">Estrategia de cafeína</h3>
+          <h3 className="font-display text-xl">{ft("ui.ef03e90")}</h3>
           <p className="text-sm text-ink-700">{plan.caffeineStrategy.summary}</p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <h4 className="font-semibold">Timing</h4>
+              <h4 className="font-semibold">{ft("ui.098024d")}</h4>
               <p className="mt-2 text-sm text-ink-700">{plan.caffeineStrategy.timing}</p>
             </div>
             <div>
-              <h4 className="font-semibold">Objetivo orientativo</h4>
+              <h4 className="font-semibold">{ft("ui.66911f3")}</h4>
               <p className="mt-2 text-sm text-ink-700">
                 {plan.caffeineStrategy.dose.mgTotalMin}–{plan.caffeineStrategy.dose.mgTotalMax} mg (
                 {plan.caffeineStrategy.dose.mgPerKgMin}–{plan.caffeineStrategy.dose.mgPerKgMax} mg/kg)
@@ -293,7 +297,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
             </div>
           </div>
           <div>
-            <h4 className="font-semibold">Fuentes sugeridas</h4>
+            <h4 className="font-semibold">{ft("ui.77f8926")}</h4>
             <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">
               {plan.caffeineStrategy.sourceGuidance.map((item) => (
                 <li key={item}>{item}</li>
@@ -309,14 +313,14 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
 
       {plan.caffeineStrategy?.active && !isPremium ? (
         <section className="sf-card space-y-3 border-2 border-fuel-500/20 bg-fuel-50/40 p-6">
-          <h3 className="font-display text-xl">Estrategia de cafeína</h3>
+          <h3 className="font-display text-xl">{ft("ui.ef03e90")}</h3>
           <p className="text-sm text-ink-700">
-            Tu plan puede incluir una estrategia de cafeína. La configuración detallada con dosis y timing está disponible para usuarios Premium.
+            {ft("ui.658d04a")}
           </p>
           <p className="text-sm text-fuel-700">
-            ¿Quieres acceder a la estrategia de cafeína avanzada?{" "}
+            {ft("ui.res.wantCaffeine")}{" "}
             <Link className="underline" to="/premium">
-              Ver planes Premium
+              {ft("ui.33d5b6a")}
             </Link>
             .
           </p>
@@ -325,11 +329,11 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
 
       {plan.preRecoveryStrategy && isPremium ? (
         <section className="sf-card space-y-3 border-2 border-fuel-500/20 bg-fuel-50/40 p-6">
-          <h3 className="font-display text-xl">Preparación avanzada</h3>
+          <h3 className="font-display text-xl">{ft("ui.80b6901")}</h3>
           <p className="text-sm text-ink-700">{plan.preRecoveryStrategy.preActivity.summary}</p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <h4 className="font-semibold">Timing</h4>
+              <h4 className="font-semibold">{ft("ui.098024d")}</h4>
               <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">
                 {plan.preRecoveryStrategy.preActivity.timingGuidance.map((item: string) => (
                   <li key={item}>{item}</li>
@@ -337,7 +341,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold">Alimentación</h4>
+              <h4 className="font-semibold">{ft("ui.1ebdc92")}</h4>
               <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">
                 {plan.preRecoveryStrategy.preActivity.nutritionGuidance.map((item: string) => (
                   <li key={item}>{item}</li>
@@ -346,7 +350,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
             </div>
           </div>
           <div>
-            <h4 className="font-semibold">Hidratación previa</h4>
+            <h4 className="font-semibold">{ft("ui.b0c0f50")}</h4>
             <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">
               {plan.preRecoveryStrategy.preActivity.hydrationGuidance.map((item: string) => (
                 <li key={item}>{item}</li>
@@ -358,14 +362,14 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
 
       {plan.preRecoveryStrategy && !isPremium ? (
         <section className="sf-card space-y-3 border-2 border-fuel-500/20 bg-fuel-50/40 p-6">
-          <h3 className="font-display text-xl">Preparación avanzada</h3>
+          <h3 className="font-display text-xl">{ft("ui.80b6901")}</h3>
           <p className="text-sm text-ink-700">
-            Tu plan ya incluye una preparación básica. La preparación avanzada con timing, alimentación e hidratación detalladas está disponible para usuarios Premium.
+            {ft("ui.0b84638")}
           </p>
           <p className="text-sm text-fuel-700">
-            ¿Quieres acceder a la preparación avanzada?{" "}
+            {ft("ui.res.wantPrep")}{" "}
             <Link className="underline" to="/premium">
-              Ver planes Premium
+              {ft("ui.33d5b6a")}
             </Link>
             .
           </p>
@@ -374,11 +378,11 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
 
       {plan.preRecoveryStrategy && isPremium ? (
         <section className="sf-card space-y-3 border-2 border-fuel-500/20 bg-fuel-50/40 p-6">
-          <h3 className="font-display text-xl">Recuperación avanzada</h3>
+          <h3 className="font-display text-xl">{ft("ui.60241ab")}</h3>
           <p className="text-sm text-ink-700">{plan.preRecoveryStrategy.recovery.summary}</p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <h4 className="font-semibold">Inmediatamente después</h4>
+              <h4 className="font-semibold">{ft("ui.2d386cc")}</h4>
               <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">
                 {plan.preRecoveryStrategy.recovery.immediateGuidance.map((item: string) => (
                   <li key={item}>{item}</li>
@@ -386,7 +390,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold">Hidratación post</h4>
+              <h4 className="font-semibold">{ft("ui.f83f66d")}</h4>
               <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">
                 {plan.preRecoveryStrategy.recovery.hydrationGuidance.map((item: string) => (
                   <li key={item}>{item}</li>
@@ -395,7 +399,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
             </div>
           </div>
           <div>
-            <h4 className="font-semibold">Alimentación post</h4>
+            <h4 className="font-semibold">{ft("ui.0f1c6e5")}</h4>
             <ul className="mt-2 list-disc pl-5 text-sm text-ink-700">
               {plan.preRecoveryStrategy.recovery.nutritionGuidance.map((item: string) => (
                 <li key={item}>{item}</li>
@@ -407,14 +411,14 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
 
       {plan.preRecoveryStrategy && !isPremium ? (
         <section className="sf-card space-y-3 border-2 border-fuel-500/20 bg-fuel-50/40 p-6">
-          <h3 className="font-display text-xl">Recuperación avanzada</h3>
+          <h3 className="font-display text-xl">{ft("ui.60241ab")}</h3>
           <p className="text-sm text-ink-700">
-            Tu plan ya incluye una recuperación básica. La recuperación avanzada con hidratación y alimentación detalladas está disponible para usuarios Premium.
+            {ft("ui.4b94b6d")}
           </p>
           <p className="text-sm text-fuel-700">
-            ¿Quieres acceder a la recuperación avanzada?{" "}
+            {ft("ui.res.wantRecovery")}{" "}
             <Link className="underline" to="/premium">
-              Ver planes Premium
+              {ft("ui.33d5b6a")}
             </Link>
             .
           </p>
@@ -424,7 +428,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
       {openFull ? (
         <div className="space-y-6">
           <section className="sf-card space-y-4 p-6">
-            <h3 className="font-display text-xl">Timeline</h3>
+            <h3 className="font-display text-xl">{ft("ui.018514a")}</h3>
             <ol className="space-y-3">
               {plan.during.events.map((event) => (
                 <li key={`${event.minute}-${event.label}`} className="flex flex-col gap-1 rounded-2xl bg-fuel-50 px-4 py-3 sm:flex-row sm:gap-4">
@@ -440,12 +444,12 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
           </section>
 
           <section className="sf-card space-y-3 p-6">
-            <h3 className="font-display text-xl">Hidratación</h3>
+            <h3 className="font-display text-xl">{ft("ui.9a0cc67")}</h3>
             <p>{plan.hydration.why}</p>
             <div className="grid gap-3 sm:grid-cols-3">
-              <Metric label="Hidratación/h" value={plan.summary.hydrationPerHourLabel} />
-              <Metric label="Sodio orientativo" value={plan.summary.electrolyteLabel} />
-              <Metric label="Temperatura" value={`${plan.temperatureC} °C`} />
+              <Metric label={ft("ui.708e757")} value={plan.summary.hydrationPerHourLabel} />
+              <Metric label={ft("ui.ae532b2")} value={plan.summary.electrolyteLabel} />
+              <Metric label={ft("ui.df12789")} value={`${plan.temperatureC} °C`} />
             </div>
             <ul className="list-disc pl-5 text-sm text-ink-700">
               {plan.hydration.assumptions.map((item) => (
@@ -460,12 +464,12 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
           </section>
 
           <section className="sf-card space-y-3 p-6">
-            <h3 className="font-display text-xl">Qué preparar y llevar</h3>
+            <h3 className="font-display text-xl">{ft("ui.89c2ca0")}</h3>
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-fuel-700">Qué tienes en casa</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-fuel-700">{ft("ui.153fade")}</p>
                 {plan.pantry.used.length === 0 ? (
-                  <p className="mt-2 text-sm text-ink-700">Selecciona alimentos en el formulario para adaptar el plan a lo que ya tienes.</p>
+                  <p className="mt-2 text-sm text-ink-700">{ft("ui.e87da3c")}</p>
                 ) : (
                   <ul className="mt-2 space-y-2">
                     {plan.pantry.used.map((item) => (
@@ -481,20 +485,20 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
                     ))}
                   </ul>
                 )}
-                <p className="mt-2 text-sm">Cobertura estimada: {plan.pantry.coveragePercent}%</p>
+                <p className="mt-2 text-sm">{ft("ui.res.coverage", { n: plan.pantry.coveragePercent })}</p>
                 {plan.pantry.missing.length > 0 ? (
-                  <p className="mt-2 text-sm text-ink-700">Falta: {plan.pantry.missing.join(" ")}</p>
+                  <p className="mt-2 text-sm text-ink-700">{ft("ui.res.missing", { list: plan.pantry.missing.join(" ") })}</p>
                 ) : null}
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-fuel-700">Lista de compra</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-fuel-700">{ft("ui.277a72a")}</p>
                 <ul className="mt-2 space-y-2">
                   {plan.shoppingList.map((item) => (
                     <li key={item.name} className="flex flex-col gap-1 rounded-xl bg-fuel-50 px-3 py-3">
                       <span className="font-medium">{item.name}</span>
                       <span className="text-sm text-ink-700">
                         {item.quantityLabel}
-                        {item.optional ? " (opcional)" : ""}
+                        {item.optional ? ` (${ft("ui.res.optional")})` : ""}
                       </span>
                       {item.notes ? <span className="text-sm text-ink-700">{item.notes}</span> : null}
                     </li>
@@ -505,11 +509,10 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
           </section>
 
           <section className="sf-card space-y-3 p-6">
-            <h3 className="font-display text-xl">Antes de salir</h3>
+            <h3 className="font-display text-xl">{ft("ui.163aaf3")}</h3>
             <p>{plan.preActivity.timingLabel}</p>
             <p>
-              Ejemplo práctico: {plan.preActivity.exampleMealGramsMin}–{plan.preActivity.exampleMealGramsMax} g de carbohidratos (
-              {plan.preActivity.carbohydrateGPerKgMin}–{plan.preActivity.carbohydrateGPerKgMax} g/kg), no una dieta clínica.
+              {ft("ui.res.example", { min: plan.preActivity.exampleMealGramsMin, max: plan.preActivity.exampleMealGramsMax, kmin: plan.preActivity.carbohydrateGPerKgMin, kmax: plan.preActivity.carbohydrateGPerKgMax })}
             </p>
             <ul className="list-disc space-y-1 pl-5">
               {plan.preActivity.foodExamples.map((item) => (
@@ -522,7 +525,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
           </section>
 
           <section className="sf-card space-y-3 p-6">
-            <h3 className="font-display text-xl">Después de la salida</h3>
+            <h3 className="font-display text-xl">{ft("ui.a2b5749")}</h3>
             <p>{plan.recovery.carbohydrateNote}</p>
             <p>{plan.recovery.proteinNote}</p>
             <p>{plan.recovery.hydrationNote}</p>
@@ -534,17 +537,17 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
           </section>
 
           <section className="sf-card space-y-3 p-6">
-            <h3 className="font-display text-xl">¿Cuánto me costará alimentar esta salida?</h3>
+            <h3 className="font-display text-xl">{ft("ui.dbafa0a")}</h3>
             <div className="grid gap-3 sm:grid-cols-3">
-              <Metric label="Económica" value={`${plan.cost.economyEur.toFixed(1)} €`} />
-              <Metric label="Intermedia" value={`${plan.cost.midEur.toFixed(1)} €`} />
-              <Metric label="Deportiva" value={`${plan.cost.sportEur.toFixed(1)} €`} />
+              <Metric label={ft("ui.9133af2")} value={`${plan.cost.economyEur.toFixed(1)} €`} />
+              <Metric label={ft("ui.2ae0631")} value={`${plan.cost.midEur.toFixed(1)} €`} />
+              <Metric label={ft("ui.2f2d5d3")} value={`${plan.cost.sportEur.toFixed(1)} €`} />
             </div>
             <p className="text-sm text-ink-700">{plan.cost.disclaimer}</p>
           </section>
 
           <section className="sf-card space-y-3 p-6">
-            <h3 className="font-display text-xl">Por qué estos rangos</h3>
+            <h3 className="font-display text-xl">{ft("ui.8954b34")}</h3>
             <p>{plan.carbohydrate.why}</p>
             <ul className="list-disc pl-5 text-sm text-ink-700">
               {plan.carbohydrate.assumptions.map((item) => (
@@ -559,7 +562,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
           </section>
 
           <section className="sf-card space-y-3 p-6">
-            <h3 className="font-display text-xl">Fuentes</h3>
+            <h3 className="font-display text-xl">{ft("ui.0f5d33d")}</h3>
             <ul className="space-y-2 text-sm">
               {sources.map((source) => (
                 <li key={source.id}>
@@ -580,7 +583,7 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
           className="sf-btn w-full border text-sm sm:w-auto"
           onClick={async () => {
             const url = `${window.location.origin}${shareUrl}`;
-            const title = `Mi plan para ${formatDuration(plan.durationMinutes)} de ${SPORT_LABELS[plan.sport]}`;
+            const title = ft("ui.res.shareTitle", { d: formatDuration(plan.durationMinutes), sport: SPORT_LABELS[plan.sport] });
             try {
               if (typeof navigator.share === "function") {
                 await navigator.share({ title, text: plan.during.strategySummary, url });
@@ -595,9 +598,9 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
             track("plan_shared", { method: "copy" });
           }}
         >
-          {copied ? "Enlace copiado" : "Copiar o compartir tarjeta"}
+          {copied ? ft("ui.res.copied") : ft("ui.res.copyShare")}
         </button>
-        <p className="text-xs text-ink-700">El enlace no incluye peso, email ni datos privados.</p>
+        <p className="text-xs text-ink-700">{ft("ui.5b7bcde")}</p>
       </div>
       <DisclaimerBanner compact />
     </div>

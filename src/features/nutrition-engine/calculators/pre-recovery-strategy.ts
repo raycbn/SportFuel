@@ -1,5 +1,6 @@
 import type { PlannerInput, PreRecoveryStrategy } from "../models/types";
 import type { HydrationTarget, PreActivityPlan, RecoveryPlan } from "../models/types";
+import { ft } from "@/i18n";
 
 export function calculatePreRecoveryStrategy(
   input: PlannerInput,
@@ -53,18 +54,18 @@ function buildPreSummary(
   isCompetition: boolean,
 ): string {
   if (isCompetition) {
-    return "Rutina pre-competición: comida probada, timing fijo y sin experimentos nuevos el día de la salida.";
+    return ft("eng.13b1bdd");
   }
   if (isShort) {
-    return "Esfuerzo corto: prioriza llegar con el estómago cómodo y sin volumen innecesario. Una comida ligera 1–2 h antes suele bastar.";
+    return ft("eng.f530753");
   }
   if (isLong || isVeryLong) {
-    return "Esfuerzo prolongado: la comida previa es parte del plan. Aporta carbohidratos suficientes y deja margen de digestión antes de la salida.";
+    return ft("eng.a5700ea");
   }
   if (isHighIntensity) {
-    return "Intensidad alta: evita comidas copiosas justo antes. Prefiere porciones moderadas y alimentos de digestión conocida.";
+    return ft("eng.ec925cd");
   }
-  return "Plan estándar: comida familiar rica en carbohidratos 1–3 h antes, sin excesos y sin probar nada nuevo el día de la salida.";
+  return ft("eng.a68c0f4");
 }
 
 function buildPreTiming(
@@ -78,33 +79,33 @@ function buildPreTiming(
   const guidance: string[] = [];
 
   if (isCompetition) {
-    guidance.push("Mantén el mismo horario de comida que en tus entrenamientos.");
-    guidance.push("Si la salida es por la mañana, desayuna 2–3 h antes; si es por la tarde, come 3–4 h antes.");
-    guidance.push("Deja 45–60 min de margen sin alimentos sólidos antes de la salida.");
+    guidance.push(ft("eng.81241f8"));
+    guidance.push(ft("eng.0ac43d2"));
+    guidance.push(ft("eng.d0206f2"));
     return guidance;
   }
 
   if (isShort) {
-    guidance.push("1–2 h antes: snack o comida ligera.");
-    guidance.push("No hace falta cargar mucho para esfuerzos menores de ~45 min.");
+    guidance.push(ft("eng.4505cdc"));
+    guidance.push(ft("eng.68233e7"));
     return guidance;
   }
 
   if (isMedium) {
-    guidance.push("1,5–3 h antes: comida principal con carbohidratos.");
-    guidance.push("Si sales muy temprano, prioriza un desayuno más sustancioso la noche anterior.");
+    guidance.push(ft("eng.ff2c6b2"));
+    guidance.push(ft("eng.d286711"));
     return guidance;
   }
 
   if (isLong || isVeryLong) {
-    guidance.push("2–4 h antes: comida principal generosa en carbohidratos.");
-    guidance.push("En esfuerzos >3 h, considera un snack adicional 30–60 min antes si aún tienes hambre.");
-    guidance.push("Si la salida es muy temprana, aumenta la cena del día anterior.");
+    guidance.push(ft("eng.63f6d34"));
+    guidance.push(ft("eng.271b84e"));
+    guidance.push(ft("eng.c357fc5"));
     return guidance;
   }
 
-  guidance.push("1–3 h antes: comida principal.");
-  guidance.push("Ajusta la cantidad según tu hambre y el tiempo de digestión.");
+  guidance.push(ft("eng.e3fc172"));
+  guidance.push(ft("eng.2e63fbd"));
   return guidance;
 }
 
@@ -117,29 +118,29 @@ function buildPreNutrition(
   const guidance: string[] = [];
 
   if (isCompetition) {
-    guidance.push("Usa alimentos que hayas probado en entrenamiento.");
-    guidance.push("Evita probar geles, barritas o bebidas nuevas el día de la competición.");
+    guidance.push(ft("eng.4e8a17b"));
+    guidance.push(ft("eng.375db4f"));
     return guidance;
   }
 
   if (tolerance === "low") {
-    guidance.push("Prefiere alimentos familiares y de digestión segura.");
-    guidance.push("Evita comidas muy grasas, muy fibrosas o muy nuevas antes de la salida.");
-    guidance.push("Fruta madura, pan, arroz o productos deportivos de composición sencilla suelen tolerarse mejor.");
+    guidance.push(ft("eng.b62ace9"));
+    guidance.push(ft("eng.944ab47"));
+    guidance.push(ft("eng.841b232"));
   } else if (tolerance === "trained") {
-    guidance.push("Puedes permitirte comidas algo más densas si las has probado antes.");
-    guidance.push("Mantén siempre una opción de reserva más ligera por si aparecen molestias.");
+    guidance.push(ft("eng.794c59f"));
+    guidance.push(ft("eng.acd8620"));
   } else {
-    guidance.push("Combina comida real y productos deportivos según tu preferencia.");
-    guidance.push("No introduzcas alimentos nuevos el día de la salida.");
+    guidance.push(ft("eng.90401f8"));
+    guidance.push(ft("eng.e125b4b"));
   }
 
   if (input.durationMinutes >= 120) {
-    guidance.push(`Objetivo práctico: ${preActivity.exampleMealGramsMin}–${preActivity.exampleMealGramsMax} g de carbohidratos en la comida previa.`);
+    guidance.push(ft("eng.preTarget", { min: preActivity.exampleMealGramsMin, max: preActivity.exampleMealGramsMax }));
   }
 
   if (input.caffeinePreferred && input.durationMinutes >= 45) {
-    guidance.push("Si tomas cafeína, hazlo con margen suficiente respecto a la comida principal para evaluar tu respuesta.");
+    guidance.push(ft("eng.a1a9405"));
   }
 
   return guidance;
@@ -152,15 +153,15 @@ function buildPreHydration(
 ): string[] {
   const guidance: string[] = [];
 
-  guidance.push("Empieza euhidratado: orina clara/pálida es una señal práctica.");
-  guidance.push("Bebe con regularidad las horas previas; no esperes a beber mucho justo al salir.");
+  guidance.push(ft("eng.05e1903"));
+  guidance.push(ft("eng.82f01a1"));
 
   if (hasSweatRate) {
-    guidance.push(`Tu tasa de sudoración medida ayuda a planificar la reposición post-esfuerzo, no a forzar la ingesta pre-salida.`);
+    guidance.push(ft("eng.sweatUse"));
   }
 
   if (input.temperatureC >= 28) {
-    guidance.push("En calor, prioriza bebidas frías y pequeñas cantidades con antelación.");
+    guidance.push(ft("eng.7c73caa"));
   }
 
   return guidance;
@@ -176,18 +177,18 @@ function buildRecoverySummary(
   isCompetition: boolean,
 ): string {
   if (isCompetition) {
-    return "Recuperación post-competición: prioriza rehidratación y comida habitual en las siguientes horas. No hace falta un protocolo agresivo si no hay otra sesión pronto.";
+    return ft("eng.6a1f9d6");
   }
   if (isShort) {
-    return "Esfuerzo corto: con agua, comida normal y descanso basta. No necesitas una ventana especial de recuperación.";
+    return ft("eng.4680455");
   }
   if (isVeryLong || isLong) {
-    return "Esfuerzo prolongado: la recuperación empieza al terminar. Hidratación, comida rica en carbohidratos y, si corresponde, proteína en las siguientes horas.";
+    return ft("eng.87ea16d");
   }
   if (isHighIntensity) {
-    return "Intensidad alta: hidratación y comida normal en las 2–4 h siguientes suelen ser suficientes.";
+    return ft("eng.cbc4f96");
   }
-  return "Recuperación estándar: agua, comida normal y descanso. Si hay otra sesión exigente pronto, repón carbohidratos con más atención.";
+  return ft("eng.dc84e9e");
 }
 
 function buildRecoveryImmediate(
@@ -202,29 +203,29 @@ function buildRecoveryImmediate(
   const guidance: string[] = [];
 
   if (isCompetition) {
-    guidance.push("Al llegar: fluido y snack salado si hay disponible.");
-    guidance.push("Si la competición fue larga (>2 h), prioriza carbohidratos y proteína en la primera comida.");
+    guidance.push(ft("eng.9146cd7"));
+    guidance.push(ft("eng.76b67de"));
     return guidance;
   }
 
   if (isShort) {
-    guidance.push("Agua según sed. No hace falta protocolo especial.");
+    guidance.push(ft("eng.2cde0e3"));
     return guidance;
   }
 
   if (isLong || isVeryLong) {
-    guidance.push("0–30 min: agua o bebida con electrolitos según sed.");
-    guidance.push("Si no hay prisa, una comida normal en las 2–4 h siguientes suele bastar.");
-    guidance.push("Si hay otra sesión exigente pronto (<4–8 h), repón carbohidratos con más atención.");
+    guidance.push(ft("eng.78c9b91"));
+    guidance.push(ft("eng.ccc9e19"));
+    guidance.push(ft("eng.ebbaaf2"));
   } else if (isMedium) {
-    guidance.push("0–30 min: agua o bebida con electrolitos.");
-    guidance.push("Come en las 2–4 h siguientes; no hace falta ventana especial.");
+    guidance.push(ft("eng.bf19cd7"));
+    guidance.push(ft("eng.c5d522b"));
   } else {
-    guidance.push("Agua según sed y comida normal en las horas siguientes.");
+    guidance.push(ft("eng.77add21"));
   }
 
   if (isHighIntensity) {
-    guidance.push("Después de intensidades altas, hidratación y comida salada ayudan a recuperar mejor.");
+    guidance.push(ft("eng.539bd05"));
   }
 
   return guidance;
@@ -239,18 +240,18 @@ function buildRecoveryHydration(
 
   if (hasSweatRate) {
     guidance.push(
-      `Repone gradualmente el déficit de la sesión. Si mediste sudoración, úsala como referencia para la cantidad aproximada a recuperar.`,
+      ft("eng.replaceGradual"),
     );
   } else {
-    guidance.push("Bebe según sed en las horas siguientes. El motor ya indica el rango orientativo de hidratación durante la sesión.");
+    guidance.push(ft("eng.aae7b46"));
   }
 
   if (input.temperatureC >= 28) {
-    guidance.push("En calor, pequeñas tomas frías y regulares funcionan mejor que un gran volumen de una vez.");
+    guidance.push(ft("eng.7f0448a"));
   }
 
-  guidance.push("Si necesitas rehidratar rápido, ACSM menciona reponer más del déficit (en torno a 125–150 %) con algo de sodio.");
-  guidance.push("Si no hay prisa, agua y comida salada habituales suelen bastar.");
+  guidance.push(ft("eng.c4a36ef"));
+  guidance.push(ft("eng.f0e3157"));
 
   return guidance;
 }
@@ -264,8 +265,8 @@ function buildRecoveryNutrition(
   const guidance: string[] = [];
 
   if (isCompetition) {
-    guidance.push("En competición, la primera comida post-esfuerzo es clave: elige alimentos que ya conozcas.");
-    guidance.push("Si el esfuerzo fue muy largo, prioriza carbohidratos y proteína en la comida posterior.");
+    guidance.push(ft("eng.aeb5ac3"));
+    guidance.push(ft("eng.ba1c20b"));
     return guidance;
   }
 
@@ -276,13 +277,13 @@ function buildRecoveryNutrition(
   }
 
   if (tolerance === "low") {
-    guidance.push("En recuperación, evita alimentos muy ricos en fibra o muy grasos si no los toleras bien.");
-    guidance.push("Prefiere opciones suaves de estómago: yogur, pan, arroz, fruta madura.");
+    guidance.push(ft("eng.ffc70b6"));
+    guidance.push(ft("eng.9a73d50"));
   } else if (tolerance === "trained") {
-    guidance.push("Puedes incluir comidas más densas en la recuperación si las toleras habitualmente.");
+    guidance.push(ft("eng.09c7dc6"));
   }
 
-  guidance.push("Ejemplos prácticos: " + recovery.mealExamples.slice(0, 2).join("; ") + ".");
+  guidance.push(ft("eng.examples", { list: recovery.mealExamples.slice(0, 2).join("; ") }));
 
   return guidance;
 }

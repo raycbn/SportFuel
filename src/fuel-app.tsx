@@ -27,6 +27,7 @@ import { SharePage } from "./pages/SharePage";
 import { PrivacyPage, CookiesPage, TermsPage, DisclaimerPage } from "./pages/LegalPages";
 import { AdminPage } from "./pages/AdminPage";
 import { RequireFuelAuth } from "./components/RequireFuelAuth";
+import { ft } from "@/i18n";
 
 export interface FuelAppProps {
   /** When true, the standalone web HandoffConsumer runs (cross-domain #pm_ct). */
@@ -113,7 +114,7 @@ function AuthGate({
 function NotFound() {
   return (
     <div className="sf-container py-16">
-      <h1 className="font-display text-3xl">Página no encontrada</h1>
+      <h1 className="font-display text-3xl">{ft("ui.df194d3")}</h1>
     </div>
   );
 }

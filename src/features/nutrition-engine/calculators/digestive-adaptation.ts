@@ -1,3 +1,4 @@
+import { ft } from "@/i18n";
 export interface DigestiveAdaptation {
   tolerance: "low" | "normal" | "trained";
   summary: string;
@@ -9,52 +10,52 @@ export interface DigestiveAdaptation {
 function lowAdaptation(): DigestiveAdaptation {
   return {
     tolerance: "low",
-    summary: "Plan conservador: tomas más pequeñas, mayor frecuencia y alimentos de digestión segura.",
+    summary: ft("eng.5b03a5b"),
     timingGuidance: [
-      "Espacia las tomas cada 15–20 min en lugar de cada 30 min.",
-      "Evita tomar grandes volúmenes de una vez.",
-      "Prefiere líquidos con concentración moderada.",
+      ft("eng.c594549"),
+      ft("eng.a9bb2d4"),
+      ft("eng.4121d0c"),
     ],
     foodGuidance: [
-      "Alimentos familiares y probados previamente.",
-      "Evita alimentos nuevos, ricos en fibra o muy grasos durante la salida.",
-      "Fruta madura, pan o productos deportivos de composición sencilla.",
+      ft("eng.59965dd"),
+      ft("eng.78157c1"),
+      ft("eng.8f068d0"),
     ],
-    carbohydrateNote: "Se prioriza el extremo práctico inferior del rango de carbohidratos para reducir riesgo de molestias.",
+    carbohydrateNote: ft("eng.92f605b"),
   };
 }
 
 function normalAdaptation(): DigestiveAdaptation {
   return {
     tolerance: "normal",
-    summary: "Estrategia estándar adaptada a tus hábitos habituales.",
+    summary: ft("eng.9acc80d"),
     timingGuidance: [
-      "Mantiene la frecuencia de tomas recomendada por el motor.",
-      "Ajusta las cantidades según sed y tolerancia real.",
+      ft("eng.cf631c1"),
+      ft("eng.14d2f14"),
     ],
     foodGuidance: [
-      "Combina alimentos reales y productos deportivos según tu preferencia.",
-      "No introduzcas alimentos nuevos el día de la salida.",
+      ft("eng.c8b5604"),
+      ft("eng.noNewFoods"),
     ],
-    carbohydrateNote: "Sigue el rango de carbohidratos calculado para tu perfil.",
+    carbohydrateNote: ft("eng.9d1d281"),
   };
 }
 
 function trainedAdaptation(): DigestiveAdaptation {
   return {
     tolerance: "trained",
-    summary: "Plan con mayor densidad energética por toma, apropiado para esfuerzos largos.",
+    summary: ft("eng.7ff12b9"),
     timingGuidance: [
-      "Permite tomas más concentradas cuando la duración lo justifica.",
-      "Aprovecha la ventana de mayor tolerancia para esfuerzos >2,5 h.",
-      "Si el esfuerzo es corto, mantiene tomas moderadas.",
+      ft("eng.c6fb88a"),
+      ft("eng.37fb496"),
+      ft("eng.8dd84f9"),
     ],
     foodGuidance: [
-      "Puedes utilizar productos más concentrados o combinaciones de fuentes.",
-      "Sigue probando nuevas combinaciones en entrenamiento, no el día de la competición.",
-      "Mantén una opción de reserva más sencilla por si aparecen molestias.",
+      ft("eng.3c6f580"),
+      ft("eng.9c91212"),
+      ft("eng.9445452"),
     ],
-    carbohydrateNote: "Se permite acercarse al extremo superior del rango cuando el motor ya lo contempla para tu perfil.",
+    carbohydrateNote: ft("eng.c553d96"),
   };
 }
 

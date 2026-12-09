@@ -10,6 +10,7 @@ import type {
 import type { CarbohydrateTarget } from "../models/types";
 import type { HydrationTarget } from "../models/types";
 import { roundTo } from "./validate";
+import { ft } from "@/i18n";
 
 const PRE_META = {
   ruleId: "pre-activity-cho-1-4gkg",
@@ -17,8 +18,8 @@ const PRE_META = {
   reviewedAt: "2026-08-15",
   evidenceSources: ["thomas-2016-acsm", "burke-2011-ioc-cho"],
   limitations: [
-    "1–4 g/kg es un rango amplio; no se convierte en menú clínico.",
-    "No se asumen alergias ni se construye una dieta diaria.",
+    ft("eng.f9adf04"),
+    ft("eng.ea33cf5"),
   ],
 };
 
@@ -27,7 +28,7 @@ const DURING_META = {
   ruleVersion: "1.0.0",
   reviewedAt: "2026-08-15",
   evidenceSources: ["thomas-2016-acsm", "kerksick-2017-issn-timing", "jeukendrup-2011"],
-  limitations: ["El timeline es una cadencia práctica, no un protocolo de laboratorio."],
+  limitations: [ft("eng.4c9c0ff")],
 };
 
 const RECOVERY_META = {
@@ -36,46 +37,46 @@ const RECOVERY_META = {
   reviewedAt: "2026-08-15",
   evidenceSources: ["thomas-2016-acsm", "kerksick-2017-issn-timing", "jager-2017-issn-protein"],
   limitations: [
-    "La reposición agresiva de glucógeno importa sobre todo si hay otra sesión en <4–8 h.",
-    "No existe una única “ventana anabólica” de minutos que condicione todo el resultado.",
+    ft("eng.e371759"),
+    ft("eng.06acd4f"),
   ],
 };
 
 function examplesFor(preference: FuelPreference, sport?: PlannerInput["sport"]): FoodExample[] {
   if (sport === "hiking") {
     return [
-      { name: "Bocadillo + fruta", reason: "En senderismo suele haber más tiempo y ganas de comida real que de geles." },
-      { name: "Frutos secos o dátiles", reason: "Fácil de llevar; no sustituye agua ni una comida si la jornada es larga." },
+      { name: ft("eng.d009275"), reason: ft("eng.0ad3184") },
+      { name: ft("eng.40c8309"), reason: ft("eng.d14764c") },
     ];
   }
   if (sport === "football") {
     return [
-      { name: "Bocadillo o yogur + fruta 2–3 h antes", reason: "El fútbol es intermitente: la comida previa cubre gran parte de la demanda si el partido es el evento principal." },
-      { name: "Agua y, si hace calor, algo de sodio en el descanso", reason: "No se aplica un protocolo de ultra-resistencia a un 90 min." },
+      { name: ft("eng.918d7b9"), reason: ft("eng.e308991") },
+      { name: ft("eng.997b970"), reason: ft("eng.94f1718") },
     ];
   }
   if (sport === "triathlon") {
     return [
-      { name: "Desayuno familiar 2–3 h antes", reason: "La natación no es un buen momento para comer; llega con glucógeno ya cubierto." },
-      { name: "Bebida con carbohidratos lista para el segmento de bici", reason: "Jeukendrup (2011) sitúa la bici como la ventana práctica de ingesta en triatlón." },
+      { name: ft("eng.4bd03f8"), reason: ft("eng.9c9ada6") },
+      { name: ft("eng.f910a3a"), reason: ft("eng.77303cf") },
     ];
   }
   if (preference === "sports-products") {
     return [
-      { name: "Tostada o barrita + bebida con carbohidratos", reason: "Fácil de dosificar y habitual antes de competir." },
-      { name: "Yogur + plátano", reason: "Si prefieres algo más suave de estómago que un desayuno copioso." },
+      { name: ft("eng.9d08ade"), reason: ft("eng.537135d") },
+      { name: ft("eng.3484f88"), reason: ft("eng.e97c05e") },
     ];
   }
   if (preference === "real-food") {
     return [
-      { name: "Avena con plátano", reason: "Carbohidratos familiares, fáciles de ajustar en cantidad." },
-      { name: "Pan + miel o mermelada", reason: "Opción simple y económica 1–3 h antes." },
-      { name: "Arroz o patata + yogur", reason: "Útil si la sesión es larga y hay tiempo de digestión." },
+      { name: ft("eng.c4b45b7"), reason: ft("eng.5ca442a") },
+      { name: ft("eng.de61ed9"), reason: ft("eng.b4f44d6") },
+      { name: ft("eng.e1b4783"), reason: ft("eng.c68d699") },
     ];
   }
   return [
-    { name: "Avena o pan + fruta", reason: "Base de comida real." },
-    { name: "Bebida con carbohidratos si el tiempo es corto", reason: "Complemento práctico cerca de la salida." },
+    { name: ft("eng.6e7a241"), reason: ft("eng.a177e07") },
+    { name: ft("eng.c6f9683"), reason: ft("eng.ce6c4ca") },
   ];
 }
 
@@ -84,19 +85,19 @@ export function calculatePreActivity(input: PlannerInput): PreActivityPlan {
   const minG = longSession ? 1 : 1;
   const maxG = longSession ? 2.5 : 2;
   return {
-    timingLabel: "1–4 h antes, con alimentos que ya toleras",
+    timingLabel: ft("eng.d3d4c08"),
     carbohydrateGPerKgMin: minG,
     carbohydrateGPerKgMax: maxG,
     exampleMealGramsMin: roundTo(minG * input.bodyMassKg, 5),
     exampleMealGramsMax: roundTo(maxG * input.bodyMassKg, 5),
     hydrationNote:
-      "El objetivo es empezar euhidratado (orina clara/pálida, comidas y bebidas habituales). ACSM sugiere hidratar con varias horas de margen si hace falta, no beber un volumen enorme justo al salir.",
+      ft("eng.a74dfdb"),
     foodExamples: examplesFor(input.fuelPreference, input.sport),
     assumptions: [
-      "Se usa el rango ACSM/IOC de 1–4 g/kg en las 1–4 h previas, recortado a un intervalo práctico recreativo.",
-      "No se construye una dieta clínica ni se asumen alergias.",
+      ft("eng.8808ebb"),
+      ft("eng.1c095db"),
     ],
-    why: "Las position stands proponen una comida rica en carbohidratos y familiar, no un menú terapéutico.",
+    why: ft("eng.3454498"),
     meta: PRE_META,
   };
 }
@@ -104,11 +105,11 @@ export function calculatePreActivity(input: PlannerInput): PreActivityPlan {
 function eventItems(preference: FuelPreference, cho: number, fluid: number): string[] {
   const items: string[] = [];
   if (cho > 0) {
-    if (preference === "real-food") items.push("Fruta, dátiles, pan o arroz según tolerancia");
-    else if (preference === "sports-products") items.push("Gel, barrita o bebida con carbohidratos");
-    else items.push("Comida real o producto deportivo, según lo que toleres");
+    if (preference === "real-food") items.push(ft("eng.5f219da"));
+    else if (preference === "sports-products") items.push(ft("eng.0294c2e"));
+    else items.push(ft("eng.17d7faa"));
   }
-  if (fluid > 0) items.push("Beber a sorbos; no apurar de golpe");
+  if (fluid > 0) items.push(ft("eng.71280cb"));
   return items;
 }
 
@@ -119,23 +120,23 @@ export function calculateDuring(
 ): DuringActivityPlan {
   const startNote =
     input.sport === "triathlon"
-      ? "En el agua casi no se come. Prepara bidones y raciones para la bici."
+      ? ft("eng.b38d83c")
       : input.sport === "hiking"
-        ? "Lleva comida real accesible. No hace falta un gel en el minuto 0."
+        ? ft("eng.d642539")
         : input.sport === "football"
-          ? "Hidratación al borde y en el descanso. No copies un plan de marcha de 5 h."
-          : "No hace falta “cargar” un gel en el minuto 0 si acabas de comer.";
+          ? ft("eng.751bad4")
+          : ft("eng.98f71b4");
 
   const events: TimelineEvent[] = [
     {
       minute: 0,
-      label: input.sport === "triathlon" ? "Salida / natación" : "Salida",
+      label: input.sport === "triathlon" ? ft("eng.f7b62f5") : ft("eng.lbl.start"),
       items:
         input.sport === "triathlon"
-          ? ["Empieza hidratado. Reserva la ingesta principal para el segmento de bici."]
+          ? [ft("eng.3d3e2b5")]
           : input.sport === "football"
-            ? ["Sal euhidratado. Reserva la ingesta para el descanso si el partido es de ~90 min."]
-            : ["Empieza hidratado y con el primer bidón/alimento a mano."],
+            ? [ft("eng.45d6d16")]
+            : [ft("eng.4e7da74")],
       note: startNote,
     },
   ];
@@ -143,13 +144,13 @@ export function calculateDuring(
   if (carbohydrate.gramsPerHourTypical === 0 && input.durationMinutes < 45) {
     events.push({
       minute: input.durationMinutes,
-      label: "Meta",
-      items: ["Agua según sed. La ingesta de carbohidratos durante no es el foco de esta sesión."],
+      label: ft("eng.lbl.finish"),
+      items: [ft("eng.55618f6")],
     });
     return {
       events,
-      strategySummary: "Sesión corta: prioriza haber comido antes y beber según sed.",
-      why: "Las guías no marcan un protocolo de carbohidratos durante esfuerzos <45 min.",
+      strategySummary: ft("eng.b0d3419"),
+      why: ft("eng.d2c0aec"),
       meta: DURING_META,
     };
   }
@@ -161,27 +162,27 @@ export function calculateDuring(
     if (input.durationMinutes >= 60) {
       events.push({
         minute: half,
-        label: "Descanso",
+        label: ft("eng.lbl.half"),
         carbohydrateGrams: choBreak || undefined,
         fluidMl: fluidBreak || undefined,
         items: [
-          "Agua al borde o en vestuario.",
+          ft("eng.85b3048"),
           carbohydrate.gramsPerHourTypical > 0
-            ? "Si el calor o el desgaste lo piden: fruta o bebida ligera, no un protocolo de marcha."
-            : "La comida previa cubre la mayor parte.",
+            ? ft("eng.a14c0a0")
+            : ft("eng.362f4c7"),
         ],
       });
     }
     events.push({
       minute: input.durationMinutes,
-      label: "Final",
-      items: ["Pasa a recuperación: fluido y comida habitual. No hace falta un protocolo de ultra."],
+      label: ft("eng.lbl.fulltime"),
+      items: [ft("eng.70b2be7")],
     });
     return {
       events,
       strategySummary:
-        "El fútbol es intermitente: las bandas de resistencia continua se aplican con cautela al tiempo de alta demanda, no como un ultra. Hidratación al borde y en el descanso.",
-      why: "Un partido de ~90 min no se trata como una marcha de varias horas. La comida previa y el descanso importan más que un g/h de ultra.",
+        ft("eng.a217b92"),
+      why: ft("eng.af9ed8e"),
       meta: DURING_META,
     };
   }
@@ -204,43 +205,43 @@ export function calculateDuring(
 
   events.push({
     minute: input.durationMinutes,
-    label: "Meta",
-    items: ["Pasa a la estrategia de recuperación: fluido, comida habitual y, si toca, proteína."],
+    label: ft("eng.lbl.finish"),
+    items: [ft("eng.b660585")],
   });
 
   const sportSummary =
     input.sport === "triathlon"
-      ? " No inventamos un split T1/T2: el g/h es del tiempo total. Come sobre todo en bici; en carrera a pie baja la tolerancia."
+      ? ft("eng.8445cf6")
       : input.sport === "hiking"
-        ? " En senderismo prioriza comida real y un ritmo de ingesta más holgado que en competición."
+        ? ft("eng.fe621a4")
         : "";
 
   return {
     events,
     strategySummary: (carbohydrate.multipleTransportableRecommended
-      ? "Reparte carbohidratos e hidratación a lo largo de la sesión. Si te acercas a >60 g/h, combina fuentes (p. ej. bebida + fruta o gel con distinta composición)."
-      : "Reparte raciones pequeñas y regulares. Evita acumular todo al final.") + sportSummary,
-    why: "Una cadencia cada 30–40 min traduce el objetivo g/h y ml/h a acciones concretas, sin saturar de eventos.",
+      ? ft("eng.c601007")
+      : ft("eng.0bbea25")) + sportSummary,
+    why: ft("eng.542e88a"),
     meta: DURING_META,
   };
 }
 
 export function calculateRecovery(input: PlannerInput): RecoveryPlan {
   const anotherSessionSoon = input.goal === "perform" && input.durationMinutes >= 90;
-  const proteinG = input.durationMinutes >= 60 ? "un bolo práctico de ~20–40 g de proteína en la comida posterior" : "proteína dentro de una comida normal si te apetece";
+  const proteinG = input.durationMinutes >= 60 ? ft("eng.ff79e80") : ft("eng.dafd446");
   return {
     carbohydrateNote: anotherSessionSoon
-      ? "Si hay otra sesión exigente en las siguientes 4–8 h, las guías hablan de ~1,0–1,2 g/kg/h de carbohidratos en las primeras horas. Si no, una comida normal rica en carbohidratos basta."
-      : "Con tiempo hasta la siguiente sesión, no hace falta un protocolo agresivo: una comida normal con arroz, pan, patata o fruta cubre la reposición.",
-    proteinNote: `ISSN describe ${proteinG}. No hay que perseguir una ventana de minutos; importa más el total del día.`,
+      ? ft("eng.a8c42a0")
+      : ft("eng.8eb5ba2"),
+    proteinNote: ft("eng.proteinNote", { what: proteinG }),
     hydrationNote:
-      "Si necesitas rehidratar rápido, ACSM menciona reponer más del déficit (en torno a 125–150 % de la pérdida de peso) con algo de sodio. Si no hay prisa, agua y comida salada habituales suelen bastar.",
+      ft("eng.87e78bc"),
     mealExamples:
       input.fuelPreference === "sports-products"
-        ? ["Batido o yogur + fruta", "Bocadillo y bebida", "Comida habitual en las 2–4 h siguientes"]
-        : ["Arroz o patata + yogur o huevo", "Bocadillo y fruta", "Lentejas o plato habitual de casa"],
+        ? [ft("eng.f6633a2"), ft("eng.e4559d9"), ft("eng.1eb1a4e")]
+        : [ft("eng.e0fe67a"), ft("eng.bba9790"), ft("eng.b900667")],
     avoidAbsoluteWindowClaim: true,
-    why: "La evidencia de timing es más relevante cuando hay otra sesión pronto o la ingesta diaria es insuficiente. No se afirma una única ventana anabólica.",
+    why: ft("eng.7d91360"),
     meta: RECOVERY_META,
   };
 }
