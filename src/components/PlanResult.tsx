@@ -8,6 +8,7 @@ import { formatDuration, GOAL_LABELS, INTENSITY_LABELS, PREFERENCE_LABELS, SPORT
 import { countPlans, getEffectiveMaxSavedRoutes, savePlan } from "@/lib/plans-store";
 import { type RouteSummary } from "@/lib/pedalmap-integration";
 import { DisclaimerBanner } from "./DisclaimerBanner";
+import { AffiliateLinks } from "./AffiliateLinks";
 import { FUEL_INTL_TAG, getFuelLocale } from "@/i18n";
 import { ft, useFt } from "@/i18n";
 
@@ -504,6 +505,9 @@ export function PlanResult({ plan, onNeedAuth, routeSummary }: { plan: Nutrition
                     </li>
                   ))}
                 </ul>
+                <div className="mt-4">
+                  <AffiliateLinks productIds={plan.pantry.used.map((item) => item.productId)} />
+                </div>
               </div>
             </div>
           </section>

@@ -32,7 +32,28 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
   { id: "aff-iso-decathlon", productId: "isotonic", provider: "decathlon", region: "es", enabled: false },
   { id: "aff-bar-brand", productId: "bar", provider: "brand", region: "eu", enabled: false },
   { id: "aff-electro-store", productId: "electrolytes", provider: "store", region: "es", enabled: false },
+  // Programas solicitados en Awin (dic-2026). Activar solo cuando haya aprobación y un enlace real.
+  { id: "aff-iso-decathlon-awin", productId: "isotonic", provider: "decathlon", network: "awin", region: "es", enabled: false },
+  { id: "aff-chodrink-myprotein", productId: "cho-drink", provider: "myprotein", network: "awin", region: "es", enabled: false },
+  { id: "aff-electro-myprotein", productId: "electrolytes", provider: "myprotein", network: "awin", region: "es", enabled: false },
+  { id: "aff-chodrink-bulk", productId: "cho-drink", provider: "bulk", network: "awin", region: "es", enabled: false },
+  { id: "aff-gel-deporvillage", productId: "gel", provider: "deporvillage", network: "awin", region: "es", enabled: false },
+  { id: "aff-bottle-deporvillage", productId: "bottle", provider: "deporvillage", network: "awin", region: "es", enabled: false },
 ];
+
+/** Una oferta solo es visible si está activada y tiene un enlace https válido (nunca enlaces falsos). */
+export function isAffiliateOfferActive(offer: AffiliateOffer): boolean {
+  if (!offer.enabled || !offer.url) return false;
+  try {
+    return new URL(offer.url).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+export function getActiveAffiliateOffers(productIds?: string[], offers: AffiliateOffer[] = AFFILIATE_OFFERS): AffiliateOffer[] {
+  return offers.filter((offer) => isAffiliateOfferActive(offer) && (!productIds || productIds.includes(offer.productId)));
+}
 
 export function getProduct(id: string): CatalogProduct | undefined {
   return CATALOG.find((item) => item.id === id);
