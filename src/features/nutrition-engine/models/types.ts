@@ -187,9 +187,12 @@ export interface CatalogProduct {
 export interface AffiliateOffer {
   id: string;
   productId: string;
-  provider: "amazon" | "decathlon" | "brand" | "store";
+  provider: "amazon" | "decathlon" | "myprotein" | "bulk" | "deporvillage" | "brand" | "store";
+  /** Red de afiliación que genera el enlace (informativo; no cambia el comportamiento). */
+  network?: "awin" | "amazon" | "direct";
   region: "es" | "eu" | "global";
   enabled: boolean;
+  /** Enlace de afiliado real (https). Sin url, la oferta nunca se muestra aunque enabled sea true. */
   url?: string;
 }
 
