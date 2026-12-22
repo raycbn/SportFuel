@@ -9,9 +9,14 @@ const live: AffiliateOffer = { id: "t-1", productId: "gel", provider: "decathlon
 describe("enlaces de afiliado", () => {
   beforeEach(() => localStorage.clear());
 
-  it("no hay ninguna oferta activa en el catálogo hasta que haya enlaces reales", () => {
+  it("solo hay activas ofertas de Amazon con el tag de afiliado; el resto sigue apagado", () => {
     expect(AFFILIATE_OFFERS.length).toBeGreaterThan(0);
-    expect(getActiveAffiliateOffers()).toEqual([]);
+    const active = getActiveAffiliateOffers();
+    expect(active.length).toBeGreaterThan(0);
+    for (const offer of active) {
+      expect(offer.provider).toBe("amazon");
+      expect(new URL(offer.url!).searchParams.get("tag")).toBe("pedalmap-21");
+    }
   });
 
   it("solo es activa una oferta habilitada con url https válida", () => {
@@ -23,9 +28,15 @@ describe("enlaces de afiliado", () => {
     expect(isAffiliateOfferActive({ ...live, url: "no es una url" })).toBe(false);
   });
 
-  it("no renderiza nada sin ofertas activas", () => {
-    const { container } = render(<AffiliateLinks productIds={["gel"]} />);
+  it("no renderiza nada sin ofertas activas para esos productos", () => {
+    const { container } = render(<AffiliateLinks productIds={["banana"]} />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it("con productos recomendados muestra Amazon con la frase obligatoria", () => {
+    render(<AffiliateLinks productIds={["gel", "bottle"]} />);
+    expect(screen.getAllByRole("link").length).toBe(2);
+    expect(screen.getByText(/Como afiliado de Amazon, obtengo ingresos por las compras adscritas/)).toBeInTheDocument();
   });
 
   it("con una oferta activa muestra enlace sponsored, aviso y registra el clic", () => {
