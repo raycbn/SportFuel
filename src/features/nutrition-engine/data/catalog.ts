@@ -1,5 +1,6 @@
 import type { AffiliateOffer, CatalogProduct } from "../models/types";
 import { ft } from "@/i18n";
+import { amazonSearchUrl } from "@/lib/amazon";
 import type { FuelMessageKey } from "@/i18n/messages/es";
 
 const RAW_CATALOG: CatalogProduct[] = [
@@ -28,7 +29,13 @@ export const CATALOG: CatalogProduct[] = RAW_CATALOG.map((item) =>
 );
 
 export const AFFILIATE_OFFERS: AffiliateOffer[] = [
-  { id: "aff-gel-amazon", productId: "gel", provider: "amazon", region: "es", enabled: false },
+  // Amazon (tag pedalmap-21): enlaces de búsqueda por tipo de producto, no por marca.
+  { id: "aff-gel-amazon", productId: "gel", provider: "amazon", network: "amazon", region: "es", enabled: true, url: amazonSearchUrl("geles energéticos ciclismo") },
+  { id: "aff-bar-amazon", productId: "bar", provider: "amazon", network: "amazon", region: "es", enabled: true, url: amazonSearchUrl("barritas energéticas ciclismo") },
+  { id: "aff-iso-amazon", productId: "isotonic", provider: "amazon", network: "amazon", region: "es", enabled: true, url: amazonSearchUrl("bebida isotónica en polvo deporte") },
+  { id: "aff-chodrink-amazon", productId: "cho-drink", provider: "amazon", network: "amazon", region: "es", enabled: true, url: amazonSearchUrl("bebida carbohidratos polvo ciclismo") },
+  { id: "aff-electro-amazon", productId: "electrolytes", provider: "amazon", network: "amazon", region: "es", enabled: true, url: amazonSearchUrl("electrolitos sobres tabletas deporte") },
+  { id: "aff-bottle-amazon", productId: "bottle", provider: "amazon", network: "amazon", region: "es", enabled: true, url: amazonSearchUrl("bidón bicicleta 750 ml") },
   { id: "aff-iso-decathlon", productId: "isotonic", provider: "decathlon", region: "es", enabled: false },
   { id: "aff-bar-brand", productId: "bar", provider: "brand", region: "eu", enabled: false },
   { id: "aff-electro-store", productId: "electrolytes", provider: "store", region: "es", enabled: false },

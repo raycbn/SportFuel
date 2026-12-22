@@ -3,6 +3,7 @@ import { FuelLink as Link } from "@/components/FuelLink";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { Seo, breadcrumbLd, faqLd } from "@/components/Seo";
 import { getArticle } from "@/content/articles";
+import { AMAZON_ASSOCIATE_DISCLOSURE, amazonSearchUrl } from "@/lib/amazon";
 
 export function ArticlePage() {
   const { slug } = useParams();
@@ -51,6 +52,29 @@ export function ArticlePage() {
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
+      {article.products?.length ? (
+        <section className="mt-10" aria-label="Dónde comprar">
+          <h2 className="font-display text-2xl">Dónde comprar</h2>
+          <ul className="mt-3 space-y-3">
+            {article.products.map((product) => (
+              <li key={product.query} className="sf-card p-4">
+                <a
+                  className="font-semibold text-fuel-700 underline"
+                  href={amazonSearchUrl(product.query)}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                >
+                  {product.name} en Amazon
+                </a>
+                <p className="mt-1 text-sm text-ink-700">{product.note}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-ink-700">
+            Enlaces de afiliado: si compras desde ellos, PedalMap puede recibir una comisión sin coste extra para ti. La guía no cambia por ello. {AMAZON_ASSOCIATE_DISCLOSURE}
+          </p>
+        </section>
+      ) : null}
       <section className="mt-10">
         <h2 className="font-display text-2xl">Preguntas</h2>
         <dl className="mt-4 space-y-3">

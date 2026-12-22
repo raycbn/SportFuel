@@ -8,6 +8,8 @@ export interface Article {
   faqs: Array<{ q: string; a: string }>;
   sources: Array<{ name: string; url: string }>;
   cta?: { label: string; to: string };
+  /** Tipos de producto con enlace de búsqueda (afiliado). Nunca marcas concretas ni precios. */
+  products?: Array<{ name: string; note: string; query: string }>;
 }
 
 export const ARTICLES: Article[] = [
@@ -213,6 +215,121 @@ export const ARTICLES: Article[] = [
     ],
   },
 ];
+
+
+const SRC_THOMAS = { name: "Thomas et al., 2016. Nutrition and Athletic Performance", url: "https://pubmed.ncbi.nlm.nih.gov/26891166/" };
+const SRC_SAWKA = { name: "Sawka et al., 2007. Exercise and Fluid Replacement", url: "https://pubmed.ncbi.nlm.nih.gov/17277604/" };
+const SRC_BURKE = { name: "Burke et al., 2011. Carbohydrates for training and competition", url: "https://pubmed.ncbi.nlm.nih.gov/21660838/" };
+
+const PRODUCT_ARTICLES: Article[] = [
+  {
+    slug: "como-elegir-geles-ciclismo",
+    title: "Cómo elegir geles para ciclismo: qué mirar antes de comprar",
+    description: "Criterios prácticos para elegir geles de carbohidratos: gramos por unidad, textura, cafeína y tolerancia, sin depender de una marca.",
+    date: "2026-12-22",
+    sport: "cycling",
+    body: [
+      "Un gel es una forma cómoda de llevar carbohidratos: poco peso, dosis fija y se toma con una mano. No es obligatorio ni más “científico” que un plátano o un bocadillo; es una herramienta práctica para salidas largas o intensas.",
+      "Lo primero que mirar en la etiqueta son los gramos de carbohidrato por unidad. Con ese dato y el rango habitual de 30–60 g/h para salidas de 1 a 2,5 horas (ACSM 2016), puedes saber cuántos geles necesitas llevar sin adivinar. Muchos geles rondan los 20–25 g de carbohidrato, pero cambia según el producto, así que lee cada etiqueta.",
+      "Después, la textura y el sabor: unos son más líquidos y otros más densos. Si los vas a tomar con poca agua, importa que no resulten empalagosos. Prueba siempre antes de la salida importante; nunca estrenes un gel el día de la marcha.",
+      "La cafeína y el sodio varían de un producto a otro. Si usas geles con cafeína, cuenta el total del día y tu tolerancia. En calor y salidas largas, un poco de sodio en el gel o en la bebida ayuda a no depender de una sola fuente.",
+      "Por último, el coste y el envoltorio: comprar por cajas suele ser más económico que por unidades, y llevar los envoltorios de vuelta es parte de salir en bici de forma responsable.",
+    ],
+    faqs: [
+      { q: "¿Cuántos geles necesito para 3 horas?", a: "Depende de la intensidad y de cuánto aporten tu bebida y tu comida. Usa el planificador para repartir los gramos por hora y mira los gramos por unidad en la etiqueta." },
+      { q: "¿Puedo sustituir los geles por comida real?", a: "Sí. Pan, dátiles, plátano o miel cubren el mismo objetivo si los toleras y puedes transportarlos. Lo importante es el total de carbohidratos y la tolerancia." },
+    ],
+    sources: [SRC_THOMAS, SRC_BURKE],
+    cta: { label: "Calcular cuántos geles necesito", to: "/planner" },
+    products: [{ name: "Geles de carbohidratos", note: "Compara gramos de carbohidrato por unidad y la cafeína antes de elegir.", query: "geles energéticos ciclismo" }],
+  },
+  {
+    slug: "bebidas-isotonicas-y-de-carbohidratos-ciclismo",
+    title: "Bebidas isotónicas y de carbohidratos en ciclismo: cuál te conviene",
+    description: "Diferencia entre bebida isotónica y bebida de carbohidratos, qué aportan por litro y cómo encajarlas en tu salida.",
+    date: "2026-12-22",
+    sport: "cycling",
+    body: [
+      "Una bebida isotónica busca reponer líquido y algo de sodio con una dosis moderada de carbohidratos. Una bebida de carbohidratos aporta más gramos por litro para cubrir una parte mayor de tu energía. No son lo mismo, y elegir bien depende de la duración y del calor.",
+      "Para salidas de 1 a 2,5 horas, con el rango habitual de 30–60 g/h de carbohidratos (ACSM 2016), una bebida que ya aporte una parte de esos gramos simplifica el plan: bebes y comes a la vez. En salidas cortas y suaves, agua suele bastar.",
+      "El líquido que necesitas lo marca tu sudoración, no la etiqueta. ACSM (2007) habla de evitar pérdidas superiores al 2 % del peso corporal y de no beber por encima de lo que pierdes. Usa la calculadora de tasa de sudoración si quieres afinar.",
+      "Mira la concentración: mucha azúcar en poco líquido puede sentar mal con calor o a intensidad alta. Si la bebida te resulta pesada, diluirla y completar con agua o comida es una opción razonable.",
+      "Como con cualquier producto, pruébala antes. Compra la presentación más pequeña, úsala en un entrenamiento y decide después.",
+    ],
+    faqs: [
+      { q: "¿Isotónica o agua?", a: "En salidas largas, calurosas o exigentes, una bebida con carbohidratos y sodio es práctica. En salidas cortas y suaves, agua suele ser suficiente." },
+      { q: "¿Puedo mezclar bebida y geles?", a: "Sí, siempre que sumes los gramos de carbohidrato de todo lo que tomas y lo hayas probado antes." },
+    ],
+    sources: [SRC_THOMAS, SRC_SAWKA],
+    cta: { label: "Calcular hidratación", to: "/calculadora-hidratacion-deporte" },
+    products: [
+      { name: "Bebida isotónica en polvo", note: "Para salidas largas o con calor; mira el sodio y los carbohidratos por ración.", query: "bebida isotónica en polvo deporte" },
+      { name: "Bebida de carbohidratos en polvo", note: "Aporta más gramos por litro; útil para cubrir parte de la energía en la botella.", query: "bebida carbohidratos polvo ciclismo" },
+    ],
+  },
+  {
+    slug: "electrolitos-sobres-o-tabletas-ciclismo",
+    title: "Electrolitos en sobres o tabletas para ciclismo: cuándo tienen sentido",
+    description: "Cuándo puede interesarte añadir sodio a la bebida, qué mirar en la etiqueta y por qué las megadosis no son la respuesta.",
+    date: "2026-12-22",
+    sport: "cycling",
+    body: [
+      "Los electrolitos en sobre o tableta son una forma cómoda de añadir sodio a la botella. No son imprescindibles en una salida corta y fresca, donde la dieta habitual suele bastar.",
+      "Tienen más sentido en sesiones largas, con calor o con sudoración alta. La concentración de sodio en el sudor varía mucho de una persona a otra, por eso no existe una dosis universal.",
+      "Como referencia de composición de bebida, ACSM ha citado concentraciones de unos 0,5–0,7 g de sodio por litro en ejercicio largo. Es un ancla para elegir producto, no una orden de tomar más.",
+      "En la etiqueta, mira el sodio por ración y cuántos litros de agua indica para disolverla. Evita convertir los electrolitos en un fin en sí mismo: si tienes dudas de salud, por ejemplo con la tensión, consulta a un profesional.",
+    ],
+    faqs: [
+      { q: "¿Los necesito en todas las salidas?", a: "No. Suelen interesar en salidas largas, con calor o si sudas mucho." },
+      { q: "¿Mejor tomar pastillas de sal?", a: "Las megadosis no son la respuesta. Una bebida con algo de sodio y la comida habitual cubren la mayoría de casos recreativos." },
+    ],
+    sources: [SRC_SAWKA],
+    cta: { label: "Calcular electrolitos", to: "/calculadora-hidratacion-deporte" },
+    products: [{ name: "Electrolitos en sobres o tabletas", note: "Mira el sodio por ración y los litros recomendados para disolverla.", query: "electrolitos sobres tabletas deporte" }],
+  },
+  {
+    slug: "como-elegir-bidon-bici",
+    title: "Cómo elegir un bidón para la bici: tamaño, tapón y material",
+    description: "Qué mirar al elegir un bidón: capacidad según la salida, tipo de tapón, aislamiento y facilidad de limpieza.",
+    date: "2026-12-22",
+    sport: "cycling",
+    body: [
+      "Elegir bidón parece trivial, pero afecta a si bebes con regularidad. El tamaño habitual es de 500 a 750 ml; para salidas largas, dos bidones o un bidón y una mochila de hidratación dan margen.",
+      "Para decidir cuánto llevar, parte de tu tasa de sudoración y de si habrá fuentes en el recorrido. ACSM (2007) recuerda que las pérdidas varían mucho entre personas, así que usa tu propia medición cuando puedas.",
+      "El tapón importa: uno de boquilla que se abre con una mano es más cómodo en marcha. Comprueba que no gotea y que cabe bien en el portabidones de tu bici.",
+      "Si hace calor, un bidón aislado mantiene el líquido fresco más tiempo, a cambio de algo más de peso. Para bebidas con carbohidratos, elige un modelo fácil de limpiar a fondo para evitar olores y moho.",
+    ],
+    faqs: [
+      { q: "¿500 o 750 ml?", a: "El de 750 ml da más autonomía; el de 500 ml es más ligero y cabe en más portabidones. Para salidas largas, mejor dos." },
+      { q: "¿Cómo limpio el bidón?", a: "Enjuágalo tras cada uso y límpialo a fondo con frecuencia, incluida la boquilla, y déjalo secar abierto." },
+    ],
+    sources: [SRC_SAWKA],
+    cta: { label: "Planificar hidratación de mi salida", to: "/planner" },
+    products: [{ name: "Bidones para bicicleta", note: "Comprueba capacidad, tapón y que encaje en tu portabidones.", query: "bidón bicicleta 750 ml" }],
+  },
+  {
+    slug: "barritas-energeticas-ciclismo-que-mirar",
+    title: "Barritas energéticas para ciclismo: qué mirar en la etiqueta",
+    description: "Cómo comparar barritas para salidas en bici: carbohidratos por barrita, textura, fibra y grasas, y cuándo sustituirlas por comida real.",
+    date: "2026-12-22",
+    sport: "cycling",
+    body: [
+      "Las barritas son una opción práctica para salidas de varias horas: se guardan bien en el bolsillo y aportan carbohidratos de forma más sólida que un gel. No son obligatorias; pan, plátano o dátiles hacen el mismo trabajo.",
+      "Mira primero los gramos de carbohidrato por barrita para saber cuántas necesitas con el rango habitual de 30–60 g/h (ACSM 2016) en salidas de 1 a 2,5 horas. Desde ahí es aritmética sencilla.",
+      "Después, fibra y grasa: durante el ejercicio intenso, mucha fibra o grasa puede sentar peor. Para tomarla pedaleando, suele funcionar mejor una barrita más sencilla y fácil de masticar, sobre todo en calor.",
+      "Prueba la textura con frío y con calor, porque algunas se endurecen o se ablandan. Y combínalas con líquido: una barrita sin agua suele ser difícil de tragar.",
+    ],
+    faqs: [
+      { q: "¿Barrita o plátano?", a: "Ambos aportan carbohidratos. La barrita gana en conservación y dosificación; el plátano, en coste y familiaridad." },
+      { q: "¿Cuántas barritas llevo para 3 horas?", a: "Depende de lo que aporten tu bebida y otros alimentos. Calcula los gramos por hora y reparte entre las fuentes que toleres." },
+    ],
+    sources: [SRC_THOMAS],
+    cta: { label: "Calcular mi plan de carbohidratos", to: "/calculadora-carbohidratos-deporte" },
+    products: [{ name: "Barritas energéticas", note: "Compara carbohidratos por barrita y evita mucha fibra o grasa para tomarlas en marcha.", query: "barritas energéticas ciclismo" }],
+  },
+];
+
+ARTICLES.push(...PRODUCT_ARTICLES);
 
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((article) => article.slug === slug);

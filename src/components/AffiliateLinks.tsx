@@ -1,5 +1,7 @@
 import { AFFILIATE_OFFERS, getActiveAffiliateOffers, type AffiliateOffer } from "@/features/nutrition-engine";
 import { track } from "@/lib/analytics";
+import { AMAZON_ASSOCIATE_DISCLOSURE } from "@/lib/amazon";
+import { getProduct } from "@/features/nutrition-engine";
 import { ft, useFt } from "@/i18n";
 
 const PROVIDER_LABELS: Record<AffiliateOffer["provider"], string> = {
@@ -34,12 +36,16 @@ export function AffiliateLinks({ productIds, offers = AFFILIATE_OFFERS }: { prod
               className="text-sm font-medium underline"
               onClick={() => track("affiliate_clicked", { offerId: offer.id, productId: offer.productId, provider: offer.provider })}
             >
+              {getProduct(offer.productId)?.name ? `${getProduct(offer.productId)?.name}: ` : ""}
               {ft("affiliate.cta", { provider: PROVIDER_LABELS[offer.provider] })}
             </a>
           </li>
         ))}
       </ul>
-      <p className="text-xs text-ink-700">{ft("affiliate.disclosure")}</p>
+      <p className="text-xs text-ink-700">
+        {ft("affiliate.disclosure")}
+        {active.some((offer) => offer.provider === "amazon") ? ` ${AMAZON_ASSOCIATE_DISCLOSURE}` : ""}
+      </p>
     </section>
   );
 }
