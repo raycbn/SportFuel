@@ -48,6 +48,8 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
   // HSN (programa directo, código PEDALMAP): recuadro con foto y precio actualizado por HSN.
   { id: "aff-chodrink-hsn", productId: "cho-drink", provider: "hsn", network: "direct", region: "es", enabled: true, embedSrc: hsnProductEmbed("cHJvZHVjdHx8SFJTLURFWHx8UEVEQUxNQVB8fGh0dHBzOi8vd3d3LmhzbnN0b3JlLmNvbS9tYXJjYXMvcmF3LXNlcmllcy9kZXh0cm9zYS1lbi1wb2x2bw==") },
   { id: "aff-bar-hsn", productId: "bar", provider: "hsn", network: "direct", region: "es", enabled: true, embedSrc: hsnProductEmbed("cHJvZHVjdHx8SFNORi1CU1BFQ0F8fFBFREFMTUFQfHxodHRwczovL3d3dy5oc25zdG9yZS5jb20vbWFyY2FzL2Zvb2Qtc2VyaWVzL2JhcnJpdGEtc25lZWtlcnMtcHJvdGVpY2E=") },
+  { id: "aff-electro-hsn", productId: "electrolytes", provider: "hsn", network: "direct", region: "es", enabled: true, embedSrc: hsnProductEmbed("cHJvZHVjdHx8SFNOUy1FTFl8fFBFREFMTUFQfHxodHRwczovL3d3dy5oc25zdG9yZS5jb20vbWFyY2FzL3Nwb3J0LXNlcmllcy9ldm9seXRlcy1zYWxlcy1kZS1lbGVjdHJvbGl0b3M=") },
+  { id: "aff-gel-hsn", productId: "gel", provider: "hsn", network: "direct", region: "es", enabled: true, embedSrc: hsnProductEmbed("cHJvZHVjdHx8SFNOUy1FRUdTQ3x8UEVEQUxNQVB8fGh0dHBzOi8vd3d3LmhzbnN0b3JlLmNvbS9tYXJjYXMvc3BvcnQtc2VyaWVzL2V2b2VuZXJneS1nZWwtc2luLWNhZmVpbmE=") },
   // Programas solicitados en Awin (dic-2026). Activar solo cuando haya aprobación y un enlace real.
   { id: "aff-iso-decathlon-awin", productId: "isotonic", provider: "decathlon", network: "awin", region: "es", enabled: false },
   { id: "aff-chodrink-myprotein", productId: "cho-drink", provider: "myprotein", network: "awin", region: "es", enabled: false },
