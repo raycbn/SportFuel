@@ -28,6 +28,12 @@ export const CATALOG: CatalogProduct[] = RAW_CATALOG.map((item) =>
   }),
 );
 
+/** Recuadro de producto de HSN (iframe). Los enlaces se abren en pestaña nueva. */
+function hsnProductEmbed(linkId: string): string {
+  const q = new URLSearchParams({ linkid: linkId, border: "1", typeline: "solid", colorline: "#FF6000", colortext: "#405976", colorlink: "#405976", showprice: "1", showbtnbuy: "1", targetblankiframe: "1" });
+  return `https://www.hsnstore.com/affiliate/iframe/product?${q.toString()}`;
+}
+
 export const AFFILIATE_OFFERS: AffiliateOffer[] = [
   // Amazon (tag pedalmap-21): enlaces de búsqueda por tipo de producto, no por marca.
   { id: "aff-gel-amazon", productId: "gel", provider: "amazon", network: "amazon", region: "es", enabled: true, url: amazonSearchUrl("geles energéticos ciclismo") },
@@ -39,6 +45,9 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
   { id: "aff-iso-decathlon", productId: "isotonic", provider: "decathlon", region: "es", enabled: false },
   { id: "aff-bar-brand", productId: "bar", provider: "brand", region: "eu", enabled: false },
   { id: "aff-electro-store", productId: "electrolytes", provider: "store", region: "es", enabled: false },
+  // HSN (programa directo, código PEDALMAP): recuadro con foto y precio actualizado por HSN.
+  { id: "aff-chodrink-hsn", productId: "cho-drink", provider: "hsn", network: "direct", region: "es", enabled: true, embedSrc: hsnProductEmbed("cHJvZHVjdHx8SFJTLURFWHx8UEVEQUxNQVB8fGh0dHBzOi8vd3d3LmhzbnN0b3JlLmNvbS9tYXJjYXMvcmF3LXNlcmllcy9kZXh0cm9zYS1lbi1wb2x2bw==") },
+  { id: "aff-bar-hsn", productId: "bar", provider: "hsn", network: "direct", region: "es", enabled: true, embedSrc: hsnProductEmbed("cHJvZHVjdHx8SFNORi1CU1BFQ0F8fFBFREFMTUFQfHxodHRwczovL3d3dy5oc25zdG9yZS5jb20vbWFyY2FzL2Zvb2Qtc2VyaWVzL2JhcnJpdGEtc25lZWtlcnMtcHJvdGVpY2E=") },
   // Programas solicitados en Awin (dic-2026). Activar solo cuando haya aprobación y un enlace real.
   { id: "aff-iso-decathlon-awin", productId: "isotonic", provider: "decathlon", network: "awin", region: "es", enabled: false },
   { id: "aff-chodrink-myprotein", productId: "cho-drink", provider: "myprotein", network: "awin", region: "es", enabled: false },
@@ -50,9 +59,13 @@ export const AFFILIATE_OFFERS: AffiliateOffer[] = [
 
 /** Una oferta solo es visible si está activada y tiene un enlace https válido (nunca enlaces falsos). */
 export function isAffiliateOfferActive(offer: AffiliateOffer): boolean {
-  if (!offer.enabled || !offer.url) return false;
+  const target = offer.url ?? offer.embedSrc;
+  if (!offer.enabled || !target) return false;
   try {
-    return new URL(offer.url).protocol === "https:";
+    const parsed = new URL(target);
+    if (parsed.protocol !== "https:") return false;
+    // Un recuadro incrustado solo se admite desde el dominio de HSN.
+    return offer.url ? true : parsed.hostname === "www.hsnstore.com";
   } catch {
     return false;
   }
