@@ -9,14 +9,34 @@ const live: AffiliateOffer = { id: "t-1", productId: "gel", provider: "decathlon
 describe("enlaces de afiliado", () => {
   beforeEach(() => localStorage.clear());
 
-  it("solo hay activas ofertas de Amazon con el tag de afiliado; el resto sigue apagado", () => {
+  it("solo hay activas ofertas de Amazon (tag de afiliado) y de HSN (código PEDALMAP); el resto sigue apagado", () => {
     expect(AFFILIATE_OFFERS.length).toBeGreaterThan(0);
     const active = getActiveAffiliateOffers();
     expect(active.length).toBeGreaterThan(0);
     for (const offer of active) {
-      expect(offer.provider).toBe("amazon");
-      expect(new URL(offer.url!).searchParams.get("tag")).toBe("pedalmap-21");
+      expect(["amazon", "hsn"]).toContain(offer.provider);
+      if (offer.provider === "amazon") {
+        expect(new URL(offer.url!).searchParams.get("tag")).toBe("pedalmap-21");
+      } else {
+        const embed = new URL(offer.embedSrc!);
+        expect(embed.hostname).toBe("www.hsnstore.com");
+        expect(atob(embed.searchParams.get("linkid")!)).toContain("||PEDALMAP||");
+      }
     }
+  });
+
+  it("un recuadro incrustado solo vale desde hsnstore.com por https", () => {
+    const embed: AffiliateOffer = { id: "t-hsn", productId: "bar", provider: "hsn", network: "direct", region: "es", enabled: true, embedSrc: "https://www.hsnstore.com/affiliate/iframe/product?linkid=x" };
+    expect(isAffiliateOfferActive(embed)).toBe(true);
+    expect(isAffiliateOfferActive({ ...embed, embedSrc: "https://evil.example.com/affiliate/iframe/product" })).toBe(false);
+    expect(isAffiliateOfferActive({ ...embed, embedSrc: "http://www.hsnstore.com/x" })).toBe(false);
+    expect(isAffiliateOfferActive({ ...embed, enabled: false })).toBe(false);
+  });
+
+  it("con barrita y bebida de carbohidratos muestra los recuadros de HSN con el aviso de comisión", () => {
+    render(<AffiliateLinks productIds={["bar", "cho-drink"]} />);
+    expect(screen.getAllByTestId("affiliate-embed").length).toBe(2);
+    expect(screen.getByText(/comisión/i)).toBeInTheDocument();
   });
 
   it("solo es activa una oferta habilitada con url https válida", () => {

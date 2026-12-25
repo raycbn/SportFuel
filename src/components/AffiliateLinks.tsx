@@ -10,6 +10,7 @@ const PROVIDER_LABELS: Record<AffiliateOffer["provider"], string> = {
   myprotein: "Myprotein",
   bulk: "Bulk",
   deporvillage: "Deporvillage",
+  hsn: "HSN",
   brand: "Marca",
   store: "Tienda",
 };
@@ -29,6 +30,18 @@ export function AffiliateLinks({ productIds, offers = AFFILIATE_OFFERS }: { prod
       <ul className="space-y-2">
         {active.map((offer) => (
           <li key={offer.id}>
+            {offer.embedSrc ? (
+              <iframe
+                title={`${getProduct(offer.productId)?.name ?? "Producto"}: ${PROVIDER_LABELS[offer.provider]}`}
+                src={offer.embedSrc}
+                loading="lazy"
+                scrolling="no"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-[490px] w-[265px] max-w-full overflow-hidden border-0"
+                data-testid="affiliate-embed"
+              />
+            ) : (
             <a
               href={offer.url}
               target="_blank"
@@ -39,6 +52,7 @@ export function AffiliateLinks({ productIds, offers = AFFILIATE_OFFERS }: { prod
               {getProduct(offer.productId)?.name ? `${getProduct(offer.productId)?.name}: ` : ""}
               {ft("affiliate.cta", { provider: PROVIDER_LABELS[offer.provider] })}
             </a>
+            )}
           </li>
         ))}
       </ul>

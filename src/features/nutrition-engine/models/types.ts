@@ -187,13 +187,15 @@ export interface CatalogProduct {
 export interface AffiliateOffer {
   id: string;
   productId: string;
-  provider: "amazon" | "decathlon" | "myprotein" | "bulk" | "deporvillage" | "brand" | "store";
+  provider: "amazon" | "decathlon" | "myprotein" | "bulk" | "deporvillage" | "hsn" | "brand" | "store";
   /** Red de afiliación que genera el enlace (informativo; no cambia el comportamiento). */
   network?: "awin" | "amazon" | "direct";
   region: "es" | "eu" | "global";
   enabled: boolean;
-  /** Enlace de afiliado real (https). Sin url, la oferta nunca se muestra aunque enabled sea true. */
+  /** Enlace de afiliado real (https). Sin url (ni embedSrc), la oferta nunca se muestra aunque enabled sea true. */
   url?: string;
+  /** Recuadro de producto de la red (iframe de hsnstore.com). Alternativa a `url`. */
+  embedSrc?: string;
 }
 
 export interface PantryMatch {
