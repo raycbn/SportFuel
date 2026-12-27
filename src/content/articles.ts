@@ -10,6 +10,8 @@ export interface Article {
   cta?: { label: string; to: string };
   /** Tipos de producto con enlace de búsqueda (afiliado). Nunca marcas concretas ni precios. */
   products?: Array<{ name: string; note: string; query: string }>;
+  /** Ids de producto (AffiliateOffer.productId) cuyos recuadros de HSN se muestran en la guía. */
+  offerProductIds?: string[];
 }
 
 export const ARTICLES: Article[] = [
@@ -219,6 +221,8 @@ export const ARTICLES: Article[] = [
 
 const SRC_THOMAS = { name: "Thomas et al., 2016. Nutrition and Athletic Performance", url: "https://pubmed.ncbi.nlm.nih.gov/26891166/" };
 const SRC_SAWKA = { name: "Sawka et al., 2007. Exercise and Fluid Replacement", url: "https://pubmed.ncbi.nlm.nih.gov/17277604/" };
+const SRC_IOC = { name: "Maughan et al., 2018. IOC consensus statement: dietary supplements and the high-performance athlete", url: "https://pubmed.ncbi.nlm.nih.gov/29540367/" };
+const SRC_KERKSICK = { name: "Kerksick et al., 2017. ISSN nutrient timing", url: "https://doi.org/10.1186/s12970-017-0189-4" };
 const SRC_BURKE = { name: "Burke et al., 2011. Carbohydrates for training and competition", url: "https://pubmed.ncbi.nlm.nih.gov/21660838/" };
 
 const PRODUCT_ARTICLES: Article[] = [
@@ -326,6 +330,28 @@ const PRODUCT_ARTICLES: Article[] = [
     sources: [SRC_THOMAS],
     cta: { label: "Calcular mi plan de carbohidratos", to: "/calculadora-carbohidratos-deporte" },
     products: [{ name: "Barritas energéticas", note: "Compara carbohidratos por barrita y evita mucha fibra o grasa para tomarlas en marcha.", query: "barritas energéticas ciclismo" }],
+  },
+  {
+    slug: "glutamina-recuperacion-que-dice-la-evidencia",
+    title: "Glutamina para recuperar: qué dice la evidencia y qué mirar si quieres probarla",
+    description: "La glutamina es uno de los suplementos más populares tras entrenar, pero su respaldo es limitado. Qué conviene priorizar antes y cómo elegir si decides probarla.",
+    date: "2026-12-27",
+    body: [
+      "La L-glutamina es un aminoácido que el cuerpo produce y que también aparece en alimentos con proteína. Se vende como suplemento de recuperación, pero conviene separar la popularidad del respaldo científico: no es un producto imprescindible para entrenar bien.",
+      "El consenso del Comité Olímpico Internacional sobre suplementos (Maughan et al., 2018) sitúa la glutamina en la categoría de apoyo limitado. Según ese documento, tomarla antes y después del ejercicio no modificó las alteraciones del sistema inmunitario que provoca el esfuerzo, y solo se observó alguna señal de menos síntomas respiratorios en deportistas de resistencia en algunos estudios. Es un indicio, no una garantía.",
+      "El mismo documento recuerda que la alimentación suele aportar una contribución pequeña pero valiosa, y que antes de decidir un suplemento conviene revisar la dieta completa. En la práctica, para recuperar importan primero los carbohidratos, la proteína total del día y el descanso. La guía de recuperación de este blog (comida normal, no una ventana mágica) parte de ahí, con la posición de la ISSN sobre el reparto de carbohidratos y proteína.",
+      "Si aun así quieres probarla, hazlo como un experimento y no como una promesa: añádela en un periodo de entrenamiento normal, no en la semana de una carrera, y valora si notas algo distinto en tu tolerancia digestiva. El IOC aconseja probar los suplementos en entrenamientos o simulaciones antes de usarlos en competición.",
+      "Al elegir producto, mira que la etiqueta indique con claridad la cantidad de glutamina por ración y que el ingrediente sea el único relevante, sin mezclas con extras que no necesitas. Si compites en un deporte con control antidopaje, recuerda que el IOC señala la ingesta involuntaria de sustancias prohibidas como un riesgo conocido de algunos suplementos: prefiere productos con garantías de control de calidad y consulta a un profesional sanitario si tienes una condición médica o tomas medicación.",
+    ],
+    faqs: [
+      { q: "¿La glutamina es necesaria para recuperar?", a: "No. Una comida normal con carbohidratos y proteína, hidratación y sueño cubren lo esencial. La glutamina tiene un respaldo limitado según el consenso del IOC." },
+      { q: "¿Cuándo es mejor tomarla?", a: "No hay una ventana demostrada. Si decides probarla, elige un momento cómodo del día y mantén el resto de la rutina igual para poder valorar si te aporta algo." },
+      { q: "¿Sirve para no enfermar en épocas de mucho entrenamiento?", a: "La evidencia es limitada: hay alguna señal en deportistas de resistencia, pero no se puede prometer. Dormir, comer suficiente y no encadenar cargas excesivas pesan más." },
+    ],
+    sources: [SRC_IOC, SRC_KERKSICK],
+    cta: { label: "Leer la guía de recuperación", to: "/blog/recuperacion-despues-de-entrenar" },
+    products: [{ name: "L-glutamina en polvo", note: "Comprueba los gramos por ración y que el ingrediente sea solo glutamina.", query: "L-glutamina en polvo" }],
+    offerProductIds: ["glutamine"],
   },
 ];
 

@@ -187,6 +187,8 @@ export interface CatalogProduct {
 export interface AffiliateOffer {
   id: string;
   productId: string;
+  /** Nombre visible cuando el producto no está en el catálogo de planes (p. ej. suplementos de una guía). */
+  label?: string;
   provider: "amazon" | "decathlon" | "myprotein" | "bulk" | "deporvillage" | "hsn" | "brand" | "store";
   /** Red de afiliación que genera el enlace (informativo; no cambia el comportamiento). */
   network?: "awin" | "amazon" | "direct";

@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { FuelLink as Link } from "@/components/FuelLink";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { Seo, breadcrumbLd, faqLd } from "@/components/Seo";
+import { AffiliateLinks } from "@/components/AffiliateLinks";
 import { getArticle } from "@/content/articles";
 import { AMAZON_ASSOCIATE_DISCLOSURE, amazonSearchUrl } from "@/lib/amazon";
 
@@ -73,6 +74,11 @@ export function ArticlePage() {
           <p className="mt-3 text-xs text-ink-700">
             Enlaces de afiliado: si compras desde ellos, PedalMap puede recibir una comisión sin coste extra para ti. La guía no cambia por ello. {AMAZON_ASSOCIATE_DISCLOSURE}
           </p>
+        </section>
+      ) : null}
+      {article.offerProductIds?.length ? (
+        <section className="mt-8" aria-label="Producto de HSN">
+          <AffiliateLinks productIds={article.offerProductIds} />
         </section>
       ) : null}
       <section className="mt-10">
