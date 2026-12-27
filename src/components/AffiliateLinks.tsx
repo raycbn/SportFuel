@@ -32,7 +32,7 @@ export function AffiliateLinks({ productIds, offers = AFFILIATE_OFFERS }: { prod
           <li key={offer.id}>
             {offer.embedSrc ? (
               <iframe
-                title={`${getProduct(offer.productId)?.name ?? "Producto"}: ${PROVIDER_LABELS[offer.provider]}`}
+                title={`${getProduct(offer.productId)?.name ?? offer.label ?? "Producto"}: ${PROVIDER_LABELS[offer.provider]}`}
                 src={offer.embedSrc}
                 loading="lazy"
                 scrolling="no"
