@@ -453,6 +453,7 @@ export const es = {
   "ui.res.coverage": "Cobertura estimada: {n}%",
   "ui.res.missing": "Falta: {list}",
   "ui.res.optional": "opcional",
+  "footer.telegram": "Ofertas de nutrición en Telegram",
   "affiliate.heading": "Dónde comprar",
   "affiliate.disclosure": "Enlaces de afiliado: si compras desde ellos, PedalMap puede recibir una comisión sin coste extra para ti. No influye en las cantidades del plan.",
   "affiliate.cta": "Ver en {provider}",

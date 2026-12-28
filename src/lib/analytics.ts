@@ -8,6 +8,7 @@ export type AnalyticsEvent =
   | "shopping_list_created"
   | "premium_clicked"
   | "affiliate_clicked"
+  | "telegram_opened"
   | "signup_started"
   | "signup_completed";
 
