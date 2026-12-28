@@ -454,6 +454,7 @@ export const en: Record<FuelMessageKey, string> = {
   "ui.res.coverage": "Estimated coverage: {n}%",
   "ui.res.missing": "Missing: {list}",
   "ui.res.optional": "optional",
+  "footer.telegram": "Nutrition deals on Telegram (in Spanish)",
   "affiliate.heading": "Where to buy",
   "affiliate.disclosure": "Affiliate links: if you buy through them, PedalMap may earn a commission at no extra cost to you. It does not affect the amounts in your plan.",
   "affiliate.cta": "View at {provider}",

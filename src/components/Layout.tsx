@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import { FuelNavLink, FuelLink } from "@/components/FuelLink";
 import { getSessionEmail } from "@/lib/auth";
 import { useFuelAuth } from "@/contexts/AuthContext";
+import { track } from "@/lib/analytics";
 import { ft, useFt } from "@/i18n";
 
 const nav = () => [
@@ -109,6 +110,9 @@ export function Layout() {
             <FuelLink to="/calculators">{ft("ui.394cc85")}</FuelLink>
             <FuelLink to="/premium">Premium</FuelLink>
             <FuelLink to="/blog">Blog</FuelLink>
+            <a href="https://t.me/pedalmap" target="_blank" rel="noreferrer" onClick={() => track("telegram_opened", { source: "fuel_footer" })}>
+              {ft("footer.telegram")}
+            </a>
           </div>
           <div className="flex flex-col gap-2">
             <FuelLink to="/legal/privacidad">{ft("ui.f9099d7")}</FuelLink>
