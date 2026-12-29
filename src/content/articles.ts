@@ -353,6 +353,29 @@ const PRODUCT_ARTICLES: Article[] = [
     products: [{ name: "L-glutamina en polvo", note: "Comprueba los gramos por ración y que el ingrediente sea solo glutamina.", query: "L-glutamina en polvo" }],
     offerProductIds: ["glutamine"],
   },
+  {
+    slug: "cafeina-antes-de-entrenar-cuanta-y-cuando",
+    title: "Cafeína antes de entrenar o competir: cuánta, cuándo y cómo probarla",
+    description: "Qué dice la posición de la ISSN sobre la cafeína en el deporte: rango por kilo de peso, momento de la toma, efectos adversos y cómo decidir si te conviene.",
+    date: "2026-12-29",
+    body: [
+      "La cafeína es una de las ayudas ergogénicas más estudiadas y también de las más malinterpretadas. Según la posición de la Sociedad Internacional de Nutrición Deportiva (ISSN, 2021), mejora el rendimiento de forma consistente en deportistas entrenados y no entrenados. Eso no significa que a todo el mundo le siente bien, ni que más sea mejor.",
+      "La cantidad se calcula por kilo de peso, no en tazas. El documento sitúa el rango eficaz en 3–6 mg por kg de peso corporal, y señala que la dosis mínima efectiva podría rondar los 2 mg/kg. Por ejemplo, una persona de 70 kg estaría entre 210 y 420 mg en el rango habitual. Las dosis muy altas (alrededor de 9 mg/kg) se asocian a más efectos secundarios y no parecen necesarias para notar el efecto, así que no hay motivo para acercarse a ellas.",
+      "En cuanto al momento, lo más habitual es tomarla unos 60 minutos antes de empezar. Depende de la forma: según la ISSN, el chicle de cafeína puede requerir menos espera que las cápsulas. También existen geles y masticables, útiles si quieres un aporte de carbohidrato y cafeína en la misma toma durante una salida larga o una carrera.",
+      "La respuesta varía mucho entre personas. El mismo documento recoge efectos adversos como peor sueño o sensación de ansiedad, y apunta a la variación genética y al consumo habitual como factores que cambian la respuesta. Si entrenas por la tarde o por la noche, cuenta con que la cafeína puede afectar al descanso; dormir mal pasa factura a la recuperación y rara vez compensa.",
+      "Por eso conviene tratarla como un experimento: primero en entrenamientos normales, con una dosis baja dentro del rango, anotando cómo te sientes, cómo duermes y cómo tolera el estómago. Nunca la estrenes el día de una carrera o una marcha importante. Si tienes problemas de corazón, tomas medicación, estás embarazada o tienes dudas, consulta antes con un profesional sanitario.",
+      "Si decides usar un gel con cafeína, lee la etiqueta: mira los miligramos de cafeína por unidad y los gramos de carbohidrato, y suma lo que ya tomas en café, bebidas o pre-entrenos para no pasarte sin darte cuenta. Si el producto no indica la cantidad de cafeína con claridad, es una buena razón para elegir otro.",
+    ],
+    faqs: [
+      { q: "¿Cuánta cafeína puedo tomar antes de entrenar?", a: "La ISSN señala un rango eficaz de 3–6 mg por kg de peso, con una dosis mínima efectiva posiblemente en torno a 2 mg/kg. Empieza por la parte baja y valora cómo te sienta; con dosis muy altas aumentan los efectos secundarios." },
+      { q: "¿Cuándo tomarla?", a: "Lo más habitual es unos 60 minutos antes del ejercicio, aunque depende de la forma: el chicle puede necesitar menos espera que las cápsulas. Prueba en entrenamientos para ver qué te funciona." },
+      { q: "¿Todo el mundo nota el mismo efecto?", a: "No. La respuesta varía entre personas por la genética y el consumo habitual. Puede haber efectos no deseados, como peor sueño o ansiedad, y entonces lo razonable es reducir la dosis o prescindir de ella." },
+    ],
+    sources: [{ name: "Guest et al., 2021. ISSN position stand: caffeine and exercise performance", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221" }],
+    cta: { label: "Preparar mi plan de carbohidratos", to: "/calculadora-carbohidratos-deporte" },
+    products: [{ name: "Geles con cafeína", note: "Mira los miligramos de cafeína y los gramos de carbohidrato por unidad antes de elegir.", query: "geles con cafeína deporte" }],
+    offerProductIds: ["gel-caffeine"],
+  },
 ];
 
 ARTICLES.push(...PRODUCT_ARTICLES);
