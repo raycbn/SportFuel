@@ -376,6 +376,33 @@ const PRODUCT_ARTICLES: Article[] = [
     products: [{ name: "Geles con cafeína", note: "Mira los miligramos de cafeína y los gramos de carbohidrato por unidad antes de elegir.", query: "geles con cafeína deporte" }],
     offerProductIds: ["gel-caffeine"],
   },
+  {
+    slug: "dextrosa-en-polvo-ciclismo-cuando-tiene-sentido",
+    title: "Dextrosa en polvo para salidas largas: qué es y cuándo tiene sentido",
+    description: "La dextrosa es glucosa en polvo, una forma sencilla de añadir carbohidratos a la botella. Cuándo encaja, qué límites tiene y cómo probarla sin sorpresas digestivas.",
+    date: "2026-12-31",
+    sport: "cycling",
+    body: [
+      "La dextrosa es el nombre comercial de la glucosa en forma de polvo. Es un carbohidrato simple que se disuelve bien en agua y que se usa para añadir gramos de carbohidrato a la botella sin sabores ni extras. No es un producto mágico: hace lo mismo que otras fuentes de carbohidrato, solo que de una forma muy sencilla de dosificar.",
+      "Tiene más sentido en salidas largas o intensas, donde el cuerpo agradece un aporte constante. En esfuerzos de menos de 60 minutos, una revisión sobre el malestar digestivo durante el ejercicio indica que no hace falta ingerir grandes cantidades de carbohidratos. Para el resto, usa el rango habitual de 30–60 g/h en salidas de 1 a 2,5 horas (ACSM 2016) y calcula cuántos gramos aportaría tu botella.",
+      "Un matiz importante: la dextrosa es solo glucosa. La literatura describe que mezclar glucosa con fructosa permite aprovechar dos transportadores intestinales distintos (SGLT1 y GLUT5) y absorber más carbohidrato por hora. Si tu plan se acerca a cifras altas, quizá te interese combinar dextrosa con otra fuente que aporte fructosa, como algunos geles o la miel. Si te quedas en el rango habitual, la dextrosa sola es suficiente.",
+      "Cuidado con la concentración. El mismo trabajo menciona que una bebida de competición suele moverse entre el 5 % y el 8 % de carbohidrato, y que tomar mucho más puede aumentar las náuseas. En la práctica: no sobrecargues la botella para ir más rápido, reparte los gramos entre bebida y comida y bebe a sorbos.",
+      "Como con cualquier producto, pruébala antes. El intestino tolera mejor lo que está acostumbrado a recibir, así que empieza con una cantidad moderada en entrenamientos y sube poco a poco si lo toleras. Nunca la estrenes el día de una marcha importante. Si tienes diabetes u otra condición que afecte al metabolismo de la glucosa, consulta antes con un profesional sanitario.",
+      "Al elegir producto, comprueba que la etiqueta indique solo dextrosa o glucosa, sin mezclas que no necesites, y calcula los gramos por ración para saber cuánto añadir a cada botella. Los recuadros y enlaces de esta guía son contenido patrocinado: si compras a través de ellos puedo recibir una comisión, sin coste extra para ti. El consejo de arriba es el mismo con o sin compra.",
+    ],
+    faqs: [
+      { q: "¿Dextrosa o maltodextrina?", a: "Ambas aportan carbohidrato. La dextrosa es glucosa pura y la maltodextrina es una cadena de glucosa; lo importante es el total de gramos por hora y cómo las toleras." },
+      { q: "¿La necesito para salir en bici?", a: "No. Plátano, pan, miel o un gel cubren el mismo objetivo. La dextrosa es una opción cómoda para dosificar carbohidrato en la botella." },
+      { q: "¿Cuánta puedo poner en la botella?", a: "Parte de los gramos por hora que necesites y repártelos entre bebida y comida. Una bebida de competición suele rondar el 5–8 % de carbohidrato; empieza por debajo y ajusta con la práctica." },
+    ],
+    sources: [
+      { name: "Prado de Oliveira y Burini, 2014. Carbohydrate-dependent, exercise-induced gastrointestinal distress", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4210913" },
+      SRC_THOMAS,
+    ],
+    cta: { label: "Calcular mi plan de carbohidratos", to: "/calculadora-carbohidratos-deporte" },
+    products: [{ name: "Dextrosa en polvo", note: "Comprueba que sea solo dextrosa y calcula los gramos por ración.", query: "dextrosa en polvo" }],
+    offerProductIds: ["cho-drink"],
+  },
 ];
 
 ARTICLES.push(...PRODUCT_ARTICLES);
