@@ -403,6 +403,29 @@ const PRODUCT_ARTICLES: Article[] = [
     products: [{ name: "Dextrosa en polvo", note: "Comprueba que sea solo dextrosa y calcula los gramos por ración.", query: "dextrosa en polvo" }],
     offerProductIds: ["cho-drink"],
   },
+  {
+    slug: "proteina-despues-de-entrenar-cuanta-y-cuando",
+    title: "Proteína después de entrenar: cuánta necesitas y cuándo importa de verdad",
+    description: "Qué dice la posición de la ISSN sobre la proteína en el deporte: rango diario por kilo, dosis por toma, el momento y cuándo tiene sentido un suplemento o una barrita.",
+    date: "2027-01-01",
+    body: [
+      "La proteína es de los temas donde más mitos circulan: batidos a contrarreloj, ventanas de minutos, cifras enormes. La posición de la Sociedad Internacional de Nutrición Deportiva (ISSN, Jäger et al., 2017) es bastante más tranquila y práctica de lo que sugiere el marketing.",
+      "Para la mayoría de personas que entrenan, el documento considera suficiente una ingesta de 1,4 a 2,0 g de proteína por kilo de peso y día. Como ejemplo de cálculo, una persona de 70 kg estaría entre unos 98 y 140 g al día. Hay rangos más altos para casos concretos, como deportistas de fuerza en periodos de déficit calórico, pero no son el punto de partida para quien entrena por salud o afición.",
+      "Por toma, la ISSN habla de unos 0,25 g por kilo de peso o una dosis absoluta de 20 a 40 g de proteína de buena calidad, repartida idealmente cada 3 o 4 horas a lo largo del día. Es decir, importa más el reparto y el total diario que concentrar todo en un único batido.",
+      "Sobre el momento, el mismo documento indica que el mejor momento probablemente depende de la tolerancia individual, y que el efecto del ejercicio sobre la construcción muscular dura al menos 24 horas. No hay que correr a tomar nada en minutos: una comida normal después de entrenar, o antes, cumple. La guía de recuperación de este blog parte de la misma idea.",
+      "La comida real puede cubrir las necesidades; la ISSN recomienda incluso priorizar fuentes que aporten todos los aminoácidos esenciales. El suplemento o la barrita son una comodidad para cuando no llegas a una comida, viajas o te cuesta sumar gramos, no un requisito. Si decides usarlos, mira en la etiqueta los gramos de proteína por ración, la lista de ingredientes y que no incluya extras que no necesitas.",
+      "Si tienes una enfermedad renal u otra condición médica, estás embarazada o tomas medicación, consulta con un profesional sanitario antes de aumentar la proteína o empezar un suplemento. Los enlaces y recuadros de esta guía son contenido patrocinado: si compras a través de ellos puedo recibir una comisión, sin coste extra para ti. El consejo es el mismo con o sin compra.",
+    ],
+    faqs: [
+      { q: "¿Cuánta proteína necesito al día si entreno?", a: "La ISSN considera suficiente 1,4–2,0 g por kilo de peso y día para la mayoría de personas que hacen ejercicio. Multiplica por tu peso y reparte el resultado en varias comidas." },
+      { q: "¿Tengo que tomarla justo al terminar?", a: "No. Según la ISSN, el mejor momento probablemente es cuestión de tolerancia individual y el efecto del entrenamiento dura al menos 24 horas. Una comida normal con proteína es suficiente." },
+      { q: "¿Necesito un batido o una barrita proteica?", a: "No son necesarios. Sirven como opción cómoda cuando no puedes hacer una comida; si no, huevos, lácteos, legumbres, carne o pescado cubren el mismo objetivo." },
+    ],
+    sources: [{ name: "Jäger et al., 2017. ISSN position stand: protein and exercise", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153" }],
+    cta: { label: "Leer la guía de recuperación", to: "/blog/recuperacion-despues-de-entrenar" },
+    products: [{ name: "Proteína en polvo", note: "Comprueba los gramos de proteína por ración y la lista de ingredientes.", query: "proteína whey en polvo" }],
+    offerProductIds: ["protein-bar"],
+  },
 ];
 
 ARTICLES.push(...PRODUCT_ARTICLES);
